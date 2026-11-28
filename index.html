@@ -30,12 +30,12 @@
 </script>
 <script>
 // Время года ставим сразу, ещё до загрузки игры, чтобы экран загрузки не мигал другими цветами.
-// Те же правила, что и в игре: осень с сентября, зима с 20 ноября до конца февраля, или то, что выбрано в настройках
+// Те же правила, что и в игре: весна — март–май, лето — июнь–август, осень — с 1 сентября по 19 ноября, зима — с 20 ноября, или то, что выбрано в настройках
 (function () {
   try {
     var f = (JSON.parse(localStorage.getItem('sferolov-v2') || '{}') || {}).flags || {};
     var p = f.season || (f.autumn === false ? 'off' : 'auto'), d = new Date(), m = d.getMonth();
-    var s = p === 'auto' ? ((m === 11 || m <= 1 || (m === 10 && d.getDate() >= 20)) ? 'winter' : (m >= 8 && m <= 10) ? 'autumn' : '') : (p === 'off' ? '' : p);
+    var s = p === 'auto' ? ((m === 11 || m <= 1 || (m === 10 && d.getDate() >= 20)) ? 'winter' : m <= 4 ? 'spring' : m <= 7 ? 'summer' : 'autumn') : (p === 'off' ? '' : p);
     if (s) document.documentElement.setAttribute('data-' + s, '');
   } catch (e) {}
 })();
@@ -134,6 +134,65 @@
     --sky-top:#060b1f; --sky-bottom:#1c2c52; --ground-top:#46577a; --ground-bottom:#1e2942;
     --hill-1:#24345a; --hill-2:#33476d; --grass:#5f7b93; --cloud:#9fb0e0; --cloud-alpha:.14;
     --sun:#eef3ff; --star:#ffffff; --star-alpha:1; --fog:rgba(180,200,255,.06);
+    color-scheme:dark;
+}
+/* Весна и лето (версия 52): включаются атрибутами data-spring и data-summer у <html> */
+:root[data-spring]{
+  --bg:#f6f1f4; --surface:#ffffff; --surface-2:#f7edf2; --text:#2a1f27; --muted:#6e5d69; --border:#ecd9e3;
+  --accent:#c2185b; --on-accent:#ffffff; --danger:#c2453b; --glass:rgba(255,252,254,.88);
+  --toast-bg:#2a1a24; --toast-text:#ffffff; --shadow:0 8px 24px rgba(90,30,60,.13);
+  --sky-top:#9cd3f5; --sky-bottom:#fdf0f6; --ground-top:#b9e59b; --ground-bottom:#78c060;
+  --hill-1:#cfe9c6; --hill-2:#a6db8d; --grass:#57a84c; --cloud:#ffffff; --cloud-alpha:.9;
+  --sun:#fff5c0; --star:#ffffff; --star-alpha:0; --fog:rgba(255,240,248,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root[data-spring]:not([data-theme="light"]){
+    --bg:#130f13; --surface:#1e171d; --surface-2:#281f27; --text:#f4e8ef; --muted:#b9a2b0; --border:#3a2d36;
+    --accent:#ff7fb0; --on-accent:#2a0716; --danger:#ff7a6e; --glass:rgba(28,20,26,.84);
+    --toast-bg:#f7eaf1; --toast-text:#24101b; --shadow:0 8px 24px rgba(0,0,0,.5);
+    --sky-top:#0b1130; --sky-bottom:#3a2b55; --ground-top:#2f5a3c; --ground-bottom:#183424;
+    --hill-1:#2a3358; --hill-2:#2c5540; --grass:#4f9a5c; --cloud:#c9b0e0; --cloud-alpha:.14;
+    --sun:#fff0f6; --star:#ffffff; --star-alpha:1; --fog:rgba(255,200,230,.05);
+    color-scheme:dark;
+  }
+}
+:root[data-spring][data-theme="dark"]{
+    --bg:#130f13; --surface:#1e171d; --surface-2:#281f27; --text:#f4e8ef; --muted:#b9a2b0; --border:#3a2d36;
+    --accent:#ff7fb0; --on-accent:#2a0716; --danger:#ff7a6e; --glass:rgba(28,20,26,.84);
+    --toast-bg:#f7eaf1; --toast-text:#24101b; --shadow:0 8px 24px rgba(0,0,0,.5);
+    --sky-top:#0b1130; --sky-bottom:#3a2b55; --ground-top:#2f5a3c; --ground-bottom:#183424;
+    --hill-1:#2a3358; --hill-2:#2c5540; --grass:#4f9a5c; --cloud:#c9b0e0; --cloud-alpha:.14;
+    --sun:#fff0f6; --star:#ffffff; --star-alpha:1; --fog:rgba(255,200,230,.05);
+    color-scheme:dark;
+}
+:root[data-summer]{
+  --bg:#f3f6ea; --surface:#ffffff; --surface-2:#f1f6e3; --text:#1f2a17; --muted:#5c6b4c; --border:#dae5c4;
+  --accent:#0b7a75; --on-accent:#ffffff; --danger:#c2453b; --glass:rgba(255,255,250,.88);
+  --toast-bg:#163330; --toast-text:#ffffff; --shadow:0 8px 24px rgba(30,60,20,.14);
+  --sky-top:#4fb0f0; --sky-bottom:#d6f0ff; --ground-top:#b6d968; --ground-bottom:#79b23e;
+  --hill-1:#b5dcae; --hill-2:#8cc56a; --grass:#4f9a2c; --cloud:#ffffff; --cloud-alpha:.92;
+  --sun:#fff3a0; --star:#ffffff; --star-alpha:0; --fog:rgba(255,255,230,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root[data-summer]:not([data-theme="light"]){
+    --bg:#0d1310; --surface:#17211b; --surface-2:#1f2b23; --text:#e8f1e6; --muted:#9db09f; --border:#2c3a30;
+    --accent:#4fd1c5; --on-accent:#05201d; --danger:#ff7a6e; --glass:rgba(18,28,22,.84);
+    --toast-bg:#eaf6f2; --toast-text:#0c1f1b; --shadow:0 8px 24px rgba(0,0,0,.5);
+    --sky-top:#081330; --sky-bottom:#24456e; --ground-top:#335a2c; --ground-bottom:#19331a;
+    --hill-1:#21395a; --hill-2:#2c5634; --grass:#4f8f3a; --cloud:#a9c0e8; --cloud-alpha:.14;
+    --sun:#fffbe0; --star:#ffffff; --star-alpha:1; --fog:rgba(200,255,220,.04);
+    color-scheme:dark;
+  }
+}
+:root[data-summer][data-theme="dark"]{
+    --bg:#0d1310; --surface:#17211b; --surface-2:#1f2b23; --text:#e8f1e6; --muted:#9db09f; --border:#2c3a30;
+    --accent:#4fd1c5; --on-accent:#05201d; --danger:#ff7a6e; --glass:rgba(18,28,22,.84);
+    --toast-bg:#eaf6f2; --toast-text:#0c1f1b; --shadow:0 8px 24px rgba(0,0,0,.5);
+    --sky-top:#081330; --sky-bottom:#24456e; --ground-top:#335a2c; --ground-bottom:#19331a;
+    --hill-1:#21395a; --hill-2:#2c5634; --grass:#4f8f3a; --cloud:#a9c0e8; --cloud-alpha:.14;
+    --sun:#fffbe0; --star:#ffffff; --star-alpha:1; --fog:rgba(200,255,220,.04);
     color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -504,6 +563,8 @@ td{font-weight:700}
   background:linear-gradient(180deg,#fff6c9 0%,#ffb347 45%,#ff5c93 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 3px 0 #7a2e57) drop-shadow(0 8px 18px rgba(0,0,0,.35));animation:titleBob 3.2s ease-in-out infinite}
 html[data-autumn] .start-title{background:linear-gradient(180deg,#fff3d6 0%,#ffb347 48%,#d9452b 100%);-webkit-background-clip:text;background-clip:text}
+html[data-spring] .start-title{background:linear-gradient(180deg,#ffffff 0%,#ffc1dc 46%,#d81b60 100%);-webkit-background-clip:text;background-clip:text}
+html[data-summer] .start-title{background:linear-gradient(180deg,#fffde0 0%,#ffe066 46%,#f08c00 100%);-webkit-background-clip:text;background-clip:text}
 html[data-winter] .start-title{background:linear-gradient(180deg,#ffffff 0%,#c4e8ff 46%,#3f86e0 100%);-webkit-background-clip:text;background-clip:text;
   filter:drop-shadow(0 3px 0 #1d3f78) drop-shadow(0 8px 18px rgba(0,0,0,.35))}
 @keyframes titleBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
@@ -528,6 +589,8 @@ html[data-winter] .start-title{background:linear-gradient(180deg,#ffffff 0%,#c4e
 .start-play{min-height:62px;font-size:1.35rem;font-weight:900;border-radius:20px;border:0;color:#fff;cursor:pointer;
   background:linear-gradient(135deg,#43c46b,#1f9d55);box-shadow:0 6px 0 #157a40,0 10px 22px rgba(31,157,85,.45);animation:playPulse 1.8s ease-in-out infinite}
 .start-play:active{transform:translateY(4px);box-shadow:0 2px 0 #157a40}
+html[data-spring] .start-play{background:linear-gradient(135deg,#ff8ab8,#d81b60);box-shadow:0 6px 0 #8c1040,0 10px 22px rgba(216,27,96,.35)}
+html[data-summer] .start-play{background:linear-gradient(135deg,#2ec4b6,#0b7a75);box-shadow:0 6px 0 #064b48,0 10px 22px rgba(11,122,117,.4)}
 html[data-winter] .start-play{background:linear-gradient(135deg,#5fb4ff,#2a6fd6);box-shadow:0 6px 0 #1b4a96,0 10px 22px rgba(42,111,214,.4)}
 html[data-autumn] .start-play{background:linear-gradient(135deg,#ffad4d,#e2572b);box-shadow:0 6px 0 #9c3a12,0 10px 22px rgba(226,87,43,.4)}
 @keyframes playPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
@@ -538,6 +601,10 @@ html[data-autumn] .start-play{background:linear-gradient(135deg,#ffad4d,#e2572b)
 .menu-main:active,.menu-big:active{transform:translateY(4px);box-shadow:none}
 html[data-autumn] .menu-main{background:linear-gradient(135deg,#ffad4d,#d9452b);box-shadow:0 6px 0 #8f2f10,0 12px 26px rgba(217,69,43,.4)}
 html[data-autumn] .menu-big{background:linear-gradient(135deg,#c98a3a,#8d5a22);box-shadow:0 5px 0 #5e3a14}
+html[data-spring] .menu-main{background:linear-gradient(135deg,#ff8ab8,#c2185b);box-shadow:0 6px 0 #7d0f3b,0 12px 26px rgba(194,24,91,.35)}
+html[data-spring] .menu-big{background:linear-gradient(135deg,#7cc96a,#3f8f3a);box-shadow:0 5px 0 #285f25}
+html[data-summer] .menu-main{background:linear-gradient(135deg,#2ec4b6,#0b7a75);box-shadow:0 6px 0 #064b48,0 12px 26px rgba(11,122,117,.4)}
+html[data-summer] .menu-big{background:linear-gradient(135deg,#ffb84d,#e07b00);box-shadow:0 5px 0 #8f4c00}
 html[data-winter] .menu-main{background:linear-gradient(135deg,#62b8ff,#3b5fe0);box-shadow:0 6px 0 #22358f,0 12px 26px rgba(59,95,224,.4)}
 html[data-winter] .menu-big{background:linear-gradient(135deg,#6fc6e6,#2f86b0);box-shadow:0 5px 0 #1f5f76}
 .menu-main .mi{font-size:2.1rem}.menu-big .mi{font-size:1.7rem}
@@ -976,6 +1043,8 @@ html[data-hand="left"] .fight-row{flex-direction:row-reverse}
 .seg.two{grid-template-columns:repeat(2,1fr)}
 .seg.four{grid-template-columns:repeat(4,1fr);gap:6px}
 .seg.four button{padding:0 2px;font-size:.86rem}
+.seg.six{grid-template-columns:repeat(3,1fr);gap:6px}   /* времена года: 3 × 2 */
+.seg.six button{padding:0 2px;font-size:.86rem}
 .season-pick{font-weight:800}
 .season-pick .seg{margin-top:6px}
 .seg button{min-height:48px;border-radius:14px;border:2px solid var(--border);background:var(--surface-2);font-weight:900;cursor:pointer;color:var(--text)}
@@ -1004,6 +1073,8 @@ html[data-hand="left"] .fight-row{flex-direction:row-reverse}
 .toast.bad{background:#c2453b;color:#fff}
 :root[data-autumn] .toast.good{background:#b4541c}
 :root[data-winter] .toast.good{background:#2a64b8}
+:root[data-spring] .toast.good{background:#ad1457}
+:root[data-summer] .toast.good{background:#0b6b66}
 .logo.emoji{background:none;box-shadow:none;font-size:24px}
 .pass-row{display:flex;gap:8px;margin-top:10px}
 .pass-row input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);font-weight:700;font-size:1rem}
@@ -1372,6 +1443,29 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
 .ev-lead{margin:0 0 10px;font-weight:800;line-height:1.4}
 .ev-note{margin:10px 0 0;font-weight:800;color:var(--muted);font-size:.86rem;line-height:1.35}
 
+/* ===== Этап 6б (версия 52): сезонный путь ===== */
+.sp-hero{display:flex;flex-direction:column;gap:8px}
+.sp-lv{display:flex;align-items:baseline;gap:8px}
+.sp-lv b{font-size:2rem;font-weight:900;line-height:1;color:var(--accent)}
+.sp-lv small,.sp-next,.sp-how{font-weight:800;color:var(--muted);font-size:.84rem;line-height:1.35}
+.sp-how{font-size:.76rem}
+.sp-prev{display:flex;flex-direction:column;gap:6px;border:2px dashed color-mix(in srgb,var(--accent) 50%,var(--border))}
+.sp-prev small{font-weight:800;color:var(--muted);font-size:.84rem;line-height:1.35}
+.sp-list{display:flex;flex-direction:column;gap:6px}
+.sp-row{display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 10px;border-radius:14px;background:var(--surface);border:2px solid var(--border)}
+.sp-row .sp-n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface-2);font-weight:900;font-size:.82rem;color:var(--muted)}
+.sp-row .sp-ico{flex:none;font-size:1.3rem;line-height:1;width:26px;text-align:center}
+.sp-row .sp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sp-row .sp-txt b{font-weight:800;font-size:.86rem;line-height:1.25}
+.sp-row .sp-txt small{font-weight:800;font-size:.74rem;color:var(--muted)}
+.sp-row .btn{flex:none;min-height:40px;padding:0 12px}
+.sp-row.big{background:color-mix(in srgb,#ffb300 10%,var(--surface))}
+.sp-row.ready{border-color:var(--accent)}
+.sp-row.ready .sp-n{background:var(--accent);color:var(--on-accent)}
+.sp-row.got{opacity:.6}
+.sp-row.got .sp-n{background:color-mix(in srgb,#43a047 30%,var(--surface-2));color:#2e7d32}
+#questPager .seg-tabs .chip{font-size:.8rem}
+
 /* глава «Улей» (версия 42) */
 .hive-pill{flex:none;display:flex;align-items:center;gap:4px;min-height:44px;padding:4px 10px;border-radius:12px;border:2px solid #f0a500;
   background:linear-gradient(135deg,#fff3c4,#ffd54f);color:#4a3200;font:inherit;font-weight:900;font-size:.82rem;cursor:pointer;white-space:nowrap;touch-action:manipulation;font-variant-numeric:tabular-nums}
@@ -1625,6 +1719,7 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
         <button class="chip" type="button" role="tab" id="chipStory"><span class="ci" aria-hidden="true">🗺</span>Сюжет</button>
         <button class="chip" type="button" role="tab" id="chipDaily"><span class="ci" aria-hidden="true">📋</span>Сегодня</button>
         <button class="chip" type="button" role="tab" id="chipAch"><span class="ci" aria-hidden="true">🏆</span>Достижения</button>
+        <button class="chip" type="button" role="tab" id="chipSeason"><span class="ci" aria-hidden="true">🗓</span>Сезон</button>
       </div>
       <div class="pages">
         <div class="page" role="tabpanel">
@@ -1647,6 +1742,9 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
             <small>У каждого достижения несколько ступеней. Чем выше ступень, тем ценнее награда.</small>
           </div>
           <div class="list-gap" id="achList"></div>
+        </div>
+        <div class="page" role="tabpanel">
+          <div class="list-gap" id="seasonPage"></div>
         </div>
       </div>
     </div>
@@ -1726,6 +1824,9 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
             <button class="btn" id="adminWeekNew" type="button">📅 Задания недели: как будто новая неделя</button>
             <button class="btn" id="adminWeekDone" type="button">📅 Задания недели: всё выполнено</button>
             <button class="btn" id="adminEvNext" type="button">✨ Событие недели: следующая стихия (до перезагрузки)</button>
+            <button class="btn" id="adminSP500" type="button">🗓 Сезонный путь: +500 очков</button>
+            <button class="btn" id="adminSPEnd" type="button">🗓 Сезон: как будто закончился (неделя на награды)</button>
+            <button class="btn" id="adminSPGrace" type="button">🗓 Прошлый сезон: неделя прошла (зачислить само)</button>
             <button class="btn" id="adminGiant" type="button">🦣 Великан</button>
             <button class="btn" id="adminBaby" type="button">🐣 Малыш</button>
             <button class="btn" id="adminRunner" type="button">💨 Беглец</button>
@@ -1879,8 +1980,8 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
           </div>
           <div class="card set-card">
             <h2><span aria-hidden="true">🎨</span> Оформление</h2>
-            <p class="sub">Время года на поляне, на ферме и в музыке. «Авто» включает осень с сентября, а зиму с 20 ноября до конца февраля.</p>
-            <div class="seg four" id="setSeason"><button type="button" data-v="auto">Авто</button><button type="button" data-v="autumn">🍂 Осень</button><button type="button" data-v="winter">❄ Зима</button><button type="button" data-v="off">Нет</button></div>
+            <p class="sub">Время года на поляне и на ферме. «Авто» — по календарю: весна с марта, лето с июня, осень с сентября, зима с 20 ноября. Сезонный путь всегда идёт по календарю.</p>
+            <div class="seg six" id="setSeason"><button type="button" data-v="auto">Авто</button><button type="button" data-v="spring">🌸 Весна</button><button type="button" data-v="summer">☀ Лето</button><button type="button" data-v="autumn">🍂 Осень</button><button type="button" data-v="winter">❄ Зима</button><button type="button" data-v="off">Нет</button></div>
           </div>
           <div class="card set-card">
             <h2><span aria-hidden="true">🎁</span> Промокод</h2>
@@ -1888,7 +1989,7 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
             <div class="promo-row"><input id="promoInput" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" aria-label="Промокод"><button class="btn primary" id="promoBtn" type="button">Ввести</button></div>
           </div>
           <button class="link-btn" type="button" id="adminChip">🔒 Для разработчика</button>
-          <p class="version">Версия игры 51</p>
+          <p class="version">Версия игры 52</p>
             </div>
     <div class="start-card start-panel" id="rulesPanel" hidden>
       <div class="panel-head"><button class="btn back-btn" id="rulesBack" type="button">← Назад</button><h2>Правила</h2></div>
@@ -1902,7 +2003,7 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
             <div class="table-wrap"><table id="rules"></table></div>
           </div>
     </div>
-    <p class="start-ver">Версия игры 51</p>
+    <p class="start-ver">Версия игры 52</p>
   </div>
 </div>
 
@@ -1955,7 +2056,7 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
 // base — базовый шанс поимки, flee — шанс побега после неудачи, weight — как часто встречается,
 // dist — на каком расстоянии стоит (метры), move — насколько бегает по поляне
 // Время года: осень и зима включаются сами по дате, а в «Альбом → Настройки» можно выбрать «Осень», «Зима» или «Нет»
-let AUTUMN = false, WINTER = false, SEASON_PICK = 'auto';
+let AUTUMN = false, WINTER = false, SPRING = false, SUMMER = false, SEASON_PICK = 'auto';
 const RARITY_ORDER = ['common','uncommon','rare','epic','legendary','mythic','secret','divine','pet','glitch'];
 const RARITY = {
   common:    { name:'Обычный',      many:'обычных',      base:0.65,  flee:0.05, weight:400, dist:[6,10],  move:0.00, color:'#6b7a6d', text:'#ffffff', aura:null },
@@ -2522,6 +2623,32 @@ const EVENT_MULT = 2, EVENT_SHARE_MAX = 0.2, EVENT_ESS = 2;
 // Задания недели: первое всегда «Поймай 30», второе и третье по очереди из своих списков (9 сочетаний)
 const WEEK_TASKS = [[{ id:'catch', n:30 }], [{ id:'arena', n:5 }, { id:'event', n:10 }, { id:'perfect', n:10 }], [{ id:'chest', n:3 }, { id:'rare', n:5 }, { id:'merge', n:3 }]];
 const WEEK_REWARD = { xp:300, ess:20 };   // за каждое: опыт и эссенция стихии недели
+/* ======================= СЕЗОННЫЙ ПУТЬ: ЧИСЛА (этап 6б, версия 52) ======================= */
+const SEASON_META = { spring:{ icon:'🌸', name:'Весна', gen:'весны' }, summer:{ icon:'☀', name:'Лето', gen:'лета' }, autumn:{ icon:'🍂', name:'Осень', gen:'осени' }, winter:{ icon:'❄', name:'Зима', gen:'зимы' } };
+// Очки пути: поимка, зверёк стихии недели (сверху к поимке), задание дня, все три задания дня, задание недели
+const SP_PTS = { catch:1, event:1, quest:10, questAll:10, week:30 };
+// 30 ступеней: первая — 150 очков, каждая следующая дороже, последняя — 450; всего 9000.
+// Игрок по 20 минут в день: ≈70 поимок + задания ≈ 130 очков — путь за ≈70 дней; по 30 минут ≈ 200 — за ≈45 дней.
+// Самый короткий сезон — осень (80 дней), поэтому путь проходят в любом сезоне
+const SP_TIERS = 30, SP_COST = i => Math.round(150 + 300 * i / (SP_TIERS - 1));   // i — номер ступени с нуля
+const SP_GRACE = 7;   // дней после конца сезона: незабранные награды забирают кнопкой, потом они зачислятся сами
+// Награды ступеней одинаковые во всех сезонах; украшения (deco) и титулы (title) у каждого сезона свои.
+// Эссенция — стихии по кругу (ступень i → ESS_ORDER[i % 8]). Если украшение или титул уже есть с прошлого года — вместо них SP_DUP эссенции
+const SP_REWARDS = [{ ess:10 }, { pot:'comet', n:2 }, { ess:10 }, { pot:'net', n:1 }, { deco:0 },
+  { ess:15 }, { pot:'lull', n:1 }, { ess:15 }, { pot:'moon', n:1 }, { title:0 },
+  { ess:20 }, { pot:'comet', n:3 }, { ess:20 }, { pot:'net', n:2 }, { deco:1 },
+  { ess:25 }, { pot:'lull', n:2 }, { ess:25 }, { pot:'moon', n:2 }, { ess:30 },
+  { pot:'comet', n:3 }, { ess:30 }, { pot:'net', n:2 }, { ess:30 }, { pot:'moon', n:2 },
+  { ess:40 }, { pot:'lull', n:3 }, { ess:40 }, { pot:'net', n:3 }, { title:1 }];
+const SP_DUP = 40;
+const SEASON_ITEMS = {
+  spring:{ deco:[{ id:'sd_birdhouse', icon:'🐦', name:'Скворечник' }, { id:'sd_sakura', icon:'🌸', name:'Цветущая вишня' }], titles:['Весенний ловец', 'Дух весны'] },
+  summer:{ deco:[{ id:'sd_sunflowers', icon:'🌻', name:'Подсолнухи' }, { id:'sd_pool', icon:'🦆', name:'Надувной бассейн' }], titles:['Летний ловец', 'Дух лета'] },
+  autumn:{ deco:[{ id:'sd_apples', icon:'🍎', name:'Корзина яблок' }, { id:'sd_lantern', icon:'🎃', name:'Тыквенный фонарь' }], titles:['Осенний ловец', 'Дух осени'] },
+  winter:{ deco:[{ id:'sd_tree', icon:'🎄', name:'Ёлка' }, { id:'sd_sled', icon:'🛷', name:'Санки с подарками' }], titles:['Зимний ловец', 'Дух зимы'] },
+};
+const SDECO_BY_ID = {}, STITLE_BY_ID = {};
+for (const [s, I] of Object.entries(SEASON_ITEMS)) { I.deco.forEach(d => { SDECO_BY_ID[d.id] = Object.assign({ s }, d); }); I.titles.forEach((name, i) => { STITLE_BY_ID[`st_${s}${i + 1}`] = { s, name }; }); }
 const WEEK_DEF = {
   catch:   { icon:'🎯', text:n => `Поймай ${n} ${plural(n, 'зверька', 'зверьков', 'зверьков')}` },
   arena:   { icon:'⚔', text:n => `Победи на арене ${n} ${plural(n, 'раз', 'раза', 'раз')}` },
@@ -2830,6 +2957,7 @@ const BEAUTY_BY_ID = Object.fromEntries(BEAUTY.map(b => [b.id, b]));
 for (const b of BEAUTY) if (b.cat === 'title') TITLE_IDS.add(b.id);
 TITLE_IDS.add('magnate');
 for (const k of Object.keys(COLL_TITLE)) TITLE_IDS.add('c_' + k);   // титулы за собранные коллекции (версия 50)
+for (const id of Object.keys(STITLE_BY_ID)) TITLE_IDS.add(id);      // титулы сезонного пути (версия 52)
 // «Магнат»: у кого на момент обновления больше миллиарда — один раз титул и золотая статуя
 const MAGNATE_COINS = 1e9, BEAUTY_CONFIRM = 1e6;   // дорогие вещи покупаются со второго нажатия
 function cleanName(s) {
@@ -2859,7 +2987,7 @@ function freshSave() {
            arm:1, pen:1, pets:{}, inPen:{}, seen:{}, caught:0, flags:{}, luck:{}, evoMax:{}, evoV:2, shards:0, guardUntil:0, stolen:[], shepherdWins:0, loc:'meadow', ach:{}, quests:null,
            stats:{ perfect:0, curve:0, merges:0, maxCoins:100, arenaWins:0, feeds:0, pets:0 }, dust:0, spaceCaught:0, idleLeft:IDLE_FREE, actSec:0,
            arena:{ level:1 }, mood:0.7, moodT:Date.now(), playAt:0, deco:{}, mini:{ starsBest:0 }, shinySeen:{}, promoUsed:{}, story:{ ch:1, intro:{}, prog:[], beaten:{}, rematch:{}, loot:{}, dog:false, title:false }, hive:freshHive(),
-           path:{ xp:0, paid:1, shown:1, gift:null, v:1 }, name:'', title:'', ess:{}, maxT:Date.now(), clockPlay:0, beauty:{ own:{}, on:{} }, streak:{ n:0, t:0 }, dex:{}, dexGift:null, coll:{}, collGift:null, cal:{ n:0, last:'', got:0 }, calChest:null, week:null, carry:null, last:Date.now() };
+           path:{ xp:0, paid:1, shown:1, gift:null, v:1 }, name:'', title:'', ess:{}, maxT:Date.now(), clockPlay:0, beauty:{ own:{}, on:{} }, streak:{ n:0, t:0 }, dex:{}, dexGift:null, coll:{}, collGift:null, cal:{ n:0, last:'', got:0 }, calChest:null, week:null, carry:null, spath:null, sitems:{ deco:{}, titles:{}, on:'' }, last:Date.now() };
 }
 const penCount = d => Object.values(d.inPen).reduce((s, n) => s + n, 0);
 // Зверьки хранятся по вариантам: 'puff' — обычный, 'puff@2' — ★, 'puff@3' — ★★, 'puff@4' — ★★★
@@ -2978,13 +3106,23 @@ function sanitize(d) {
     const list = wk.list.slice(0, 3).filter(q => q && WEEK_DEF[q.id]).map(q => { const n = clamp(Math.floor(Number(q.n)) || 1, 1, 999); return { id:q.id, n, prog:clamp(Math.floor(Number(q.prog)) || 0, 0, n), claimed:!!q.claimed }; });
     if (list.length === 3) d.week = { id:wk.id, idx:Math.floor(+wk.idx), list };
   }
+  // сезонный путь (версия 52)
+  const spOk = v => v && typeof v === 'object' && typeof v.id === 'string' && /^(spring|summer|autumn|winter)-\d{4}$/.test(v.id) && Number.isFinite(+v.idx);
+  const spClean = v => ({ id:v.id, idx:Math.floor(+v.idx), pts:clamp(Math.floor(Number(v.pts)) || 0, 0, 1e7), got:clamp(Math.floor(Number(v.got)) || 0, 0, 2 ** SP_TIERS - 1) });
+  const sp0 = d.spath; d.spath = null;
+  if (spOk(sp0)) { d.spath = spClean(sp0); d.spath.prev = spOk(sp0.prev) && Number.isFinite(+sp0.prev.until) ? Object.assign(spClean(sp0.prev), { until:+sp0.prev.until }) : null; }
+  const si = d.sitems && typeof d.sitems === 'object' ? d.sitems : {}, sd = {}, stt = {};
+  if (si.deco && typeof si.deco === 'object') for (const id of Object.keys(si.deco)) if (SDECO_BY_ID[id] && si.deco[id]) sd[id] = true;
+  if (si.titles && typeof si.titles === 'object') for (const id of Object.keys(si.titles)) if (STITLE_BY_ID[id] && si.titles[id]) stt[id] = true;
+  d.sitems = { deco:sd, titles:stt, on:sd[si.on] ? si.on : '' };
+  if (d.title && d.title.startsWith('st_') && !stt[d.title]) d.title = '';
   // выполненные, но не забранные задания прошлого дня или недели — зачисляются сами (не отнимаем награды)
   const cr0 = d.carry && typeof d.carry === 'object' ? d.carry : null;
   d.carry = null;
   if (cr0) { const ess = {}; for (const k of ESS_ORDER) { const n = Math.floor(Number(cr0.ess && cr0.ess[k]) || 0); if (n > 0) ess[k] = Math.min(n, 1e6); }
-    const c = { xp:clamp(Math.floor(Number(cr0.xp)) || 0, 0, 1e7), coins:clamp(Math.floor(Number(cr0.coins)) || 0, 0, 1e15), shards:clamp(Math.floor(Number(cr0.shards)) || 0, 0, 100), ess,
+    const c = { xp:clamp(Math.floor(Number(cr0.xp)) || 0, 0, 1e7), coins:clamp(Math.floor(Number(cr0.coins)) || 0, 0, 1e15), shards:clamp(Math.floor(Number(cr0.shards)) || 0, 0, 100), ess, pts:clamp(Math.floor(Number(cr0.pts)) || 0, 0, 1e5),
       src:Array.isArray(cr0.src) ? [...new Set(cr0.src.filter(x => x === 'day' || x === 'week'))] : [] };
-    if (c.xp || c.coins || c.shards || Object.keys(ess).length) d.carry = c; }
+    if (c.xp || c.coins || c.shards || c.pts || Object.keys(ess).length) d.carry = c; }
   const bt = d.beauty && typeof d.beauty === 'object' ? d.beauty : {}, own = {}, on = {};
   if (bt.own && typeof bt.own === 'object') for (const id of Object.keys(bt.own)) if (BEAUTY_BY_ID[id] && bt.own[id]) own[id] = true;
   if (bt.on && typeof bt.on === 'object') for (const c of BEAUTY_CATS) { const id = bt.on[c.id]; if (own[id] && BEAUTY_BY_ID[id].cat === c.id && c.id !== 'title') on[c.id] = id; }
@@ -3078,6 +3216,7 @@ function loadSave() {
         d.coll = s.coll && typeof s.coll === 'object' ? s.coll : null; d.collGift = s.collGift;
         // календарь и неделя (версия 51): у старых сохранений календарь начинается с 1-го дня
         d.cal = s.cal; d.calChest = s.calChest; d.week = s.week; d.carry = s.carry;
+        d.spath = s.spath; d.sitems = s.sitems;   // сезонный путь (версия 52): у старых сохранений начнётся с текущего сезона
         delete d.mini.digAt; delete d.mini.mazeBest; if (d.mini.plays) { delete d.mini.plays.dig; delete d.mini.plays.maze; }
         // версия 4 хранила эволюцию для всего вида: превращаем её в одного эволюционировавшего зверька
         if (s.evo && !s.evoMax) {
@@ -8246,7 +8385,7 @@ function buildScenery() {
   const r = rng(7);
   scenery.stars = Array.from({ length:60 }, () => ({ x:r(), y:r() * 0.92, s:r() < 0.15 ? 2 : 1.2, sp:1 + r() * 2, ph:r() * 6 }));
   scenery.tufts = Array.from({ length:Math.max(12, Math.round(W / 16)) }, () => ({ x:r(), y:r(), s:0.7 + r() * 0.6 }));
-  const fc = AUTUMN ? ['#ffb74d', '#ffd54f', '#e57373'] : ['#ffffff', '#ffd54f', '#ff8fab'];
+  const fc = AUTUMN ? ['#ffb74d', '#ffd54f', '#e57373'] : SPRING ? ['#ec407a', '#ffffff', '#ffd54f'] : SUMMER ? ['#ffeb3b', '#ff7043', '#ffffff'] : ['#ffffff', '#ffd54f', '#ff8fab'];
   scenery.flowers = Array.from({ length:Math.max(6, Math.round(W / 45)) }, (_, i) => ({ x:r(), y:r(), c:fc[i % 3] }));
   scenery.clouds = [{ x:0.1, y:0.3, s:1 }, { x:0.55, y:0.14, s:0.8 }, { x:0.9, y:0.42, s:0.6 }];
   scenery.pumpkins = [[0.08, 0.2], [0.9, 0.28], [0.12, 0.66], [0.9, 0.8]].map(([x, y]) => ({ x, y, rot:(r() - 0.5) * 0.3 }));
@@ -8312,8 +8451,83 @@ function drawHarvestPumpkin(c, x, y, s, rot = 0) {
   c.strokeStyle = '#558b2f'; c.lineWidth = Math.max(0.8, s * 0.04); c.beginPath(); c.arc(-s * 0.16, -s * 0.66, s * 0.1, 0, Math.PI * 1.5); c.stroke();
   c.restore();
 }
-// Время года по дате: осень с сентября, зима с 20 ноября до конца февраля (такое же правило в раннем скрипте в <head>)
-const seasonByDate = () => { const d = new Date(), m = d.getMonth(); return (m === 11 || m <= 1 || (m === 10 && d.getDate() >= 20)) ? 'winter' : (m >= 8 && m <= 10) ? 'autumn' : ''; };
+// Время года по дате (такое же правило в раннем скрипте в <head>): весна — март–май, лето — июнь–август,
+// осень — с 1 сентября по 19 ноября, зима — с 20 ноября до конца февраля (зима 2026 — с 20.11.2026 по 28.02.2027)
+function seasonInfo(t = Date.now()) {
+  const d = new Date(t), y = d.getFullYear(), m = d.getMonth();
+  const s = m <= 1 ? 'winter' : m <= 4 ? 'spring' : m <= 7 ? 'summer' : (m <= 9 || (m === 10 && d.getDate() < 20)) ? 'autumn' : 'winter', Y = m <= 1 ? y - 1 : y;
+  const at = { spring:[[Y, 2, 1], [Y, 5, 1]], summer:[[Y, 5, 1], [Y, 8, 1]], autumn:[[Y, 8, 1], [Y, 10, 20]], winter:[[Y, 10, 20], [Y + 1, 2, 1]] }[s];
+  return { s, y:Y, id:`${s}-${Y}`, idx:Y * 4 + ['spring', 'summer', 'autumn', 'winter'].indexOf(s), start:new Date(...at[0]).getTime(), end:new Date(...at[1]).getTime() };   // end — первый день следующего
+}
+const seasonByDate = () => seasonInfo().s;
+
+/* ======================= ВЕСНА И ЛЕТО: ТЮЛЬПАНЫ, ВИШНЯ, ЛЕПЕСТКИ, ПОДСОЛНУХИ, ПЧЁЛЫ (этап 6б, версия 52) ======================= */
+const TULIP_COLS = ['#ec407a', '#e53935', '#ffd54f', '#ffffff', '#ab47bc', '#ff8a65'];
+// Тюльпан: стебель, длинный лист и бутон-чашечка из трёх лепестков
+function drawTulip(c, x, y, s, col) {
+  c.strokeStyle = '#3f7a35'; c.lineWidth = Math.max(0.8, s * 0.22); c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - s * 0.3, y - s * 1.8, x, y - s * 3.1); c.stroke();
+  c.fillStyle = '#4c8c3f'; c.beginPath(); c.ellipse(x + s * 0.45, y - s * 1.1, s * 0.28, s * 0.95, 0.35, 0, TAU); c.fill();
+  const hy = y - s * 3.3;
+  c.fillStyle = shade(col, -0.18); c.beginPath(); c.ellipse(x - s * 0.42, hy, s * 0.42, s * 0.7, -0.25, 0, TAU); c.ellipse(x + s * 0.42, hy, s * 0.42, s * 0.7, 0.25, 0, TAU); c.fill();
+  c.fillStyle = col; c.beginPath(); c.ellipse(x, hy - s * 0.05, s * 0.45, s * 0.78, 0, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.ellipse(x - s * 0.15, hy - s * 0.3, s * 0.12, s * 0.3, 0, 0, TAU); c.fill();
+}
+// Цветущая вишня: тёмный ствол и пышная розовая крона
+function drawBlossomTree(c, x, y, s) {
+  c.fillStyle = C.dark ? '#3e2a2a' : '#6d4c41';
+  c.beginPath(); c.moveTo(x - s * 0.12, y); c.lineTo(x - s * 0.06, y - s * 1.1); c.lineTo(x - s * 0.5, y - s * 1.6); c.lineTo(x - s * 0.42, y - s * 1.68); c.lineTo(x, y - s * 1.25);
+  c.lineTo(x + s * 0.4, y - s * 1.7); c.lineTo(x + s * 0.48, y - s * 1.6); c.lineTo(x + s * 0.08, y - s * 1.05); c.lineTo(x + s * 0.14, y); c.closePath(); c.fill();
+  const cy = y - s * 1.85, pink = C.dark ? ['#a8537a', '#c26b92', '#8f4466'] : ['#f8bbd0', '#f48fb1', '#fce4ec'];
+  for (let i = 0; i < 9; i++) { const a = i * 0.7, rr = s * (0.42 + (i % 3) * 0.08); c.fillStyle = pink[i % 3]; c.beginPath(); c.arc(x + Math.cos(a) * s * 0.55, cy + Math.sin(a) * s * 0.32, rr, 0, TAU); c.fill(); }
+  c.fillStyle = C.dark ? 'rgba(255,220,235,0.25)' : 'rgba(255,255,255,0.7)';
+  for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(x + Math.cos(i * 2.3) * s * 0.6, cy - s * 0.1 + Math.sin(i * 1.7) * s * 0.3, s * 0.07, 0, TAU); c.fill(); }
+}
+// Лепестки вишни кружатся в воздухе
+function drawPetals(c, w, h, t, n, z = 1, wind = 0) {
+  const cols = C.dark ? ['#d48aa9', '#e7a5c1'] : ['#f8bbd0', '#f48fb1', '#ffffff'];
+  for (let i = 0; i < n; i++) {
+    const sp = 0.03 + (i * 0.0131 % 0.025), ph = i * 2.399, prog = ((t * sp + i * 0.618) % 1);
+    const y = (-0.06 + 1.1 * prog) * h, x = ((i * 0.3819 + prog * (0.1 + wind * 0.05)) % 1) * w + Math.sin(t * 1.1 + ph) * 22 * z;
+    const s = (2.4 + (i % 3) * 0.8) * z, rot = t * 1.4 + ph, flip = Math.cos(t * 2 + ph);
+    c.globalAlpha = Math.min(1, prog * 8, (1 - prog) * 8);
+    c.fillStyle = cols[i % cols.length];
+    c.beginPath(); c.ellipse(x, y, s, s * Math.max(0.25, Math.abs(flip)) * 0.6, rot, 0, TAU); c.fill();
+  }
+  c.globalAlpha = 1;
+}
+// Подсолнух: высокий стебель, листья, жёлтые лепестки и тёмная серединка
+function drawSunflower(c, x, y, s, tilt = 0) {
+  c.strokeStyle = '#4f7f2a'; c.lineWidth = Math.max(1, s * 0.16); c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + s * 0.2, y - s * 2, x + tilt * s, y - s * 3.6); c.stroke();
+  c.fillStyle = '#5b9a33';
+  c.beginPath(); c.ellipse(x - s * 0.45, y - s * 1.3, s * 0.5, s * 0.22, 0.5, 0, TAU); c.fill();
+  c.beginPath(); c.ellipse(x + s * 0.55, y - s * 2.1, s * 0.5, s * 0.22, -0.5, 0, TAU); c.fill();
+  const hx = x + tilt * s, hy = y - s * 3.6;
+  c.fillStyle = '#ffc107';
+  for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; c.beginPath(); c.ellipse(hx + Math.cos(a) * s * 0.62, hy + Math.sin(a) * s * 0.62, s * 0.36, s * 0.14, a, 0, TAU); c.fill(); }
+  c.fillStyle = '#6d4c1f'; c.beginPath(); c.arc(hx, hy, s * 0.48, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(0,0,0,0.25)'; for (let i = 0; i < 8; i++) { c.beginPath(); c.arc(hx + Math.cos(i * 2.4) * s * 0.25, hy + Math.sin(i * 2.4) * s * 0.25, s * 0.06, 0, TAU); c.fill(); }
+}
+// Пчёлка летает восьмёркой
+function drawBee(c, x, y, s, t) {
+  const fx = x + Math.sin(t * 1.4) * s * 7, fy = y + Math.sin(t * 2.8) * s * 2.5, dir = Math.cos(t * 1.4) >= 0 ? 1 : -1;
+  c.save(); c.translate(fx, fy); c.scale(dir, 1);
+  c.fillStyle = 'rgba(255,255,255,0.75)'; const fl = Math.abs(Math.sin(t * 40)) * 0.6 + 0.4;
+  c.beginPath(); c.ellipse(-s * 0.2, -s * 0.8, s * 0.55, s * 0.35 * fl, -0.4, 0, TAU); c.ellipse(s * 0.25, -s * 0.8, s * 0.5, s * 0.32 * fl, 0.4, 0, TAU); c.fill();
+  c.fillStyle = '#ffca28'; c.beginPath(); c.ellipse(0, 0, s, s * 0.7, 0, 0, TAU); c.fill();
+  c.fillStyle = '#3e2723'; c.fillRect(-s * 0.3, -s * 0.66, s * 0.22, s * 1.32); c.fillRect(s * 0.2, -s * 0.62, s * 0.2, s * 1.24);
+  c.beginPath(); c.arc(s * 0.85, -s * 0.1, s * 0.12, 0, TAU); c.fill();
+  c.restore();
+}
+// Ферма: ящик с тюльпанами (весна) и пара подсолнухов (лето) по углам загона
+function drawTulipBox(c, x, y, s) {
+  c.fillStyle = 'rgba(0,0,0,0.18)'; c.beginPath(); c.ellipse(x, y + s * 0.1, s * 1.5, s * 0.25, 0, 0, TAU); c.fill();
+  TULIP_COLS.slice(0, 4).forEach((col, i) => drawTulip(c, x + (i - 1.5) * s * 0.6, y - s * 0.4, s * 0.38, col));
+  const g = c.createLinearGradient(0, y - s * 0.6, 0, y); g.addColorStop(0, '#a1683a'); g.addColorStop(1, '#6d4325');
+  c.fillStyle = g; c.beginPath(); c.roundRect ? c.roundRect(x - s * 1.3, y - s * 0.6, s * 2.6, s * 0.65, s * 0.1) : c.rect(x - s * 1.3, y - s * 0.6, s * 2.6, s * 0.65); c.fill();
+  c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x - s * 1.3, y - s * 0.3); c.lineTo(x + s * 1.3, y - s * 0.3); c.stroke();
+}
 
 /* ======================= ЗИМА: СНЕГОПАД, СНЕГОВИКИ, СУГРОБЫ ======================= */
 // Зимний снегопад: дальние хлопья мелкие и медленные, ближние крупнее и быстрее, все качаются на ветру.
@@ -8436,7 +8650,7 @@ const LOC_PAL = {
 };
 function drawScene(t) {
   const L = LOC_BY_ID[save.loc] || LOCATIONS[0], P = PAINTERS[L.id] || PAINTERS.meadow;
-  const key = [L.id, Math.round(W), Math.round(H), DPR, C.dark ? 1 : 0, AUTUMN ? 1 : 0, WINTER ? 1 : 0, C.skyTop, C.groundTop].join('|');
+  const key = [L.id, Math.round(W), Math.round(H), DPR, C.dark ? 1 : 0, AUTUMN ? 1 : 0, WINTER ? 1 : 0, SPRING ? 1 : 0, SUMMER ? 1 : 0, C.skyTop, C.groundTop].join('|');
   if (bgCache.key !== key) {
     const { cv, c } = makeLayer(W, H, DPR);
     bgCache.meta = P[0](c) || {}; bgCache.cv = cv; bgCache.key = key;
@@ -8695,6 +8909,8 @@ function paintMeadow(c) {
     for (let x = -6; x < W + 10; x += (11 + rnd() * 12) * z) pSnowPine(c, x, horizon - H * 0.012 + rnd() * 3, (8 + rnd() * 7) * z, PP.pine, shadeA(PP.snow, -0.03, 1), C.dark ? 0.15 : 0.35);
   } else pTrees(c, horizon - H * 0.02, shadeA(C.hill2, -0.28, 0.9), rnd, z * 0.9);
   pHill(c, C.hill2, horizon + 1, H * 0.055, 2.1, 2.4);
+  // весной по краям поляны цветущие вишни (середину закрывает зверёк)
+  if (SPRING) for (const [fx, fy, fs] of [[0.05, 0.03, 1.15], [0.22, 0.012, 0.8], [0.79, 0.015, 0.85], [0.96, 0.035, 1.2]]) drawBlossomTree(c, fx * W, horizon + H * fy, 21 * fs * z);
   pGround(c, C.groundTop, C.groundBottom);
   for (let i = 0; i < 8; i++) {
     if (i % 2) continue;
@@ -8715,8 +8931,11 @@ function paintMeadow(c) {
   }
   // зимой трава под снегом: серые травинки на белом выглядели бы как дождь
   if (!WINTER) pGrass(c, Math.round(460 * z), [shade(C.grass, 0.3), C.grass, shade(C.grass, -0.18), shade(C.groundTop, 0.25)], rnd, z);
-  const fc = AUTUMN ? ['#ffb74d', '#ffd54f', '#e57373', '#ffffff'] : ['#ffffff', '#ffd54f', '#ff8fab', '#b39ddb', '#81d4fa'];
-  if (!WINTER) for (let i = 0; i < Math.round(28 * z); i++) { const k = 0.1 + rnd() * 0.9; pFlower(c, rnd() * W, horizon + (H - horizon) * k, (1 + k * 2.2) * z, fc[i % fc.length]); }
+  const fc = AUTUMN ? ['#ffb74d', '#ffd54f', '#e57373', '#ffffff'] : SUMMER ? ['#ffeb3b', '#ff7043', '#ffffff', '#e040fb', '#ffd54f'] : ['#ffffff', '#ffd54f', '#ff8fab', '#b39ddb', '#81d4fa'];
+  if (SPRING) for (let i = 0; i < Math.round(34 * z); i++) { const k = 0.1 + rnd() * 0.9; drawTulip(c, rnd() * W, horizon + (H - horizon) * k, (1 + k * 2.1) * z, TULIP_COLS[i % TULIP_COLS.length]); }
+  else if (!WINTER) for (let i = 0; i < Math.round(28 * z); i++) { const k = 0.1 + rnd() * 0.9; pFlower(c, rnd() * W, horizon + (H - horizon) * k, (1 + k * 2.2) * z, fc[i % fc.length]); }
+  // летом у горизонта поле подсолнухов (по краям: середину закрывает зверёк)
+  if (SUMMER) for (let i = 0; i < 9; i++) { const side = i % 2 ? 1 : -1, fx = 0.5 + side * (0.22 + (i >> 1) * 0.07); drawSunflower(c, fx * W, horizon + H * (0.02 + (i % 3) * 0.01), (5.8 + (i % 3) * 1.0) * z, (rnd() - 0.5) * 0.4); }
   for (let i = 0; i < 12; i++) { const k = 0.15 + rnd() * 0.85; pPebble(c, rnd() * W, horizon + (H - horizon) * k, (1.4 + k * 2.8) * z, C.dark ? '#6b6f7a' : '#a6a6a6'); }
   if (AUTUMN) {
     paintFallenLeaves(c, rnd, Math.round(70 * z), W, horizon + 6, H, z);
@@ -8747,6 +8966,13 @@ function liveMeadow(t, m) {
     });
   } else if (AUTUMN) {
     drawFallingLeaves(ctx, W, H, t, Math.round(12 * z), z, windNow());
+  } else if (SPRING && !C.dark) {
+    drawPetals(ctx, W, H, t, Math.round(16 * z), z, windNow());
+    for (let i = 0; i < 2; i++) drawButterfly(ctx, (0.2 + 0.55 * i + 0.06 * Math.sin(t * 0.6 + i * 2)) * W, horizon + (H - horizon) * (0.2 + 0.06 * Math.sin(t * 0.8 + i)) - 10 * z, 5 * z, t + i, ['#f48fb1', '#fff176'][i]);
+  } else if (SUMMER && !C.dark) {
+    const cols = ['#ffb74d', '#81d4fa', '#f48fb1', '#ce93d8'];
+    for (let i = 0; i < 4; i++) drawButterfly(ctx, (0.12 + 0.25 * i + 0.07 * Math.sin(t * 0.6 + i * 2)) * W, horizon + (H - horizon) * (0.16 + 0.07 * Math.sin(t * 0.8 + i * 1.7)) - 10 * z, 5 * z, t + i, cols[i]);
+    for (let i = 0; i < 2; i++) drawBee(ctx, (0.25 + 0.5 * i) * W, horizon + (H - horizon) * (0.08 + 0.05 * i), 2.6 * z, t * (1 + i * 0.2) + i * 3);
   } else if (!C.dark) {
     const cols = ['#ffb74d', '#81d4fa', '#f48fb1'];
     for (let i = 0; i < 3; i++) {
@@ -10218,6 +10444,7 @@ function onCaught(sp, lucky) {
   questProgress('catch');
   if (RARITY_ORDER.indexOf(sp.rarity) >= RARITY_ORDER.indexOf('rare')) questProgress('rare');
   if (evOn) weekProgress('event');
+  if (!sp.solo) addSP(SP_PTS.catch + (evOn ? SP_PTS.event : 0));   // сезонный путь (этап 6б)
   questProgress('loc', 1, { loc:save.loc });
   if (!noWx() && weather.id !== 'clear') questProgress('weather');
   const newLoc = LOCATIONS.find(l => !l.map && l.need > 0 && l.need === save.caught);
@@ -11008,7 +11235,7 @@ function picketRow(c, y, x0, x1, h) {
 }
 const penBg = { key:'', cv:null };
 function getPenBg() {
-  const key = [Math.round(pW), Math.round(pH), C.dark ? 1 : 0, AUTUMN ? 1 : 0, WINTER ? 1 : 0, C.groundTop].join('|');
+  const key = [Math.round(pW), Math.round(pH), C.dark ? 1 : 0, AUTUMN ? 1 : 0, WINTER ? 1 : 0, SPRING ? 1 : 0, SUMMER ? 1 : 0, C.groundTop].join('|');
   if (penBg.key === key) return penBg.cv;
   const { cv, c } = makeLayer(pW, pH, Math.min(window.devicePixelRatio || 1, 2.5)), rnd = rng(77);
   const g = c.createLinearGradient(0, 0, 0, pH); g.addColorStop(0, C.groundTop); g.addColorStop(1, C.groundBottom);
@@ -11027,8 +11254,9 @@ function getPenBg() {
     const h = 4 + v * 7; c.strokeStyle = pal[Math.floor(v * 3) % 3]; c.lineWidth = 0.9 + v * 0.7;
     c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + (v - 0.5) * 3, y - h * 0.6, x + (v - 0.5) * 6, y - h); c.stroke();
   }
-  const fc = AUTUMN ? ['#ffb74d', '#ffd54f', '#e57373', '#ffffff'] : ['#ffffff', '#ffd54f', '#ff8fab', '#b39ddb'];
-  if (!WINTER) for (let i = 0; i < 14; i++) pFlower(c, rnd() * pW, 44 + rnd() * (pH - 66), 1.5, fc[i % fc.length]);
+  const fc = AUTUMN ? ['#ffb74d', '#ffd54f', '#e57373', '#ffffff'] : SUMMER ? ['#ffeb3b', '#ff7043', '#ffffff', '#e040fb'] : ['#ffffff', '#ffd54f', '#ff8fab', '#b39ddb'];
+  if (SPRING) for (let i = 0; i < 16; i++) drawTulip(c, rnd() * pW, 44 + rnd() * (pH - 66), 1.5, TULIP_COLS[i % TULIP_COLS.length]);
+  else if (!WINTER) for (let i = 0; i < 14; i++) pFlower(c, rnd() * pW, 44 + rnd() * (pH - 66), 1.5, fc[i % fc.length]);
   if (AUTUMN) paintFallenLeaves(c, rnd, 30, pW, 40, pH - 28, 0.8);
   if (WINTER) paintSnowDrifts(c, rnd, 7, pW, 46, pH - 30, 0.7);
   for (let i = 0; i < 8; i++) pPebble(c, rnd() * pW, 40 + rnd() * (pH - 50), 1.6 + rnd() * 1.4, C.dark ? '#6b6f7a' : '#a6a6a6');
@@ -11048,12 +11276,15 @@ function drawPen(dt) {
   c.drawImage(getPenBg(), 0, 0, pW, pH);
   if (WINTER) { drawSnowman(c, 24, 52, 7.5, -0.1); drawSnowman(c, pW - 28, 54, 7, 0.12); }
   else if (AUTUMN) { drawHarvestPumpkin(c, 26, 48, 10, -0.1); drawHarvestPumpkin(c, pW - 30, 50, 9, 0.12); }
+  else if (SPRING) { drawTulipBox(c, 34, 56, 14); drawTulipBox(c, pW - 36, 58, 13); }
+  else if (SUMMER) { drawSunflower(c, 22, 66, 8, -0.15); drawSunflower(c, 38, 70, 6.6, 0.1); drawSunflower(c, pW - 24, 68, 7.6, 0.12); }
 
   const r = clamp(pH * 0.095, 14, 22);
   const x0 = 20 + r * 1.3, x1 = pW - 20 - r * 1.3, y0 = 42 + r * 1.9, y1 = pH - 32;
   penMap = { x0, x1, y0, y1, s:r * 1.15 };
   if (guardLeft() > 0) drawScarecrow(c, x0 - r * 0.3, lerp(y0, y1, 0.3), r * 0.95, T);
   drawDecorBack(c, x0, x1, y0, y1, r);
+  drawSeasonDeco(c, x0, x1, y0, y1, r);
   drawBeautyPen(c, x0, x1, y0, y1, r, dt);
   if (save.story.dog) drawPenDog(c, x0, x1, y0, y1, r, dt);
   if (penBall) {
@@ -11093,6 +11324,8 @@ function drawPen(dt) {
   c.drawImage(penBg.front, 0, pH - 34, pW, 34);
   if (WINTER) drawWinterSnow(c, pW, pH, T, 18, 0.8, 0.3);
   else if (AUTUMN) { drawHarvestPumpkin(c, 28, pH - 2, 12, -0.08); drawHarvestPumpkin(c, pW - 28, pH - 2, 11, 0.1); drawFallingLeaves(c, pW, pH, T, 5, 0.8); }
+  else if (SPRING) drawPetals(c, pW, pH, T, 8, 0.9);
+  else if (SUMMER && !C.dark) drawBee(c, pW * 0.5, 40, 2.6, T);
 
   c.font = '900 12px Nunito, ui-rounded, system-ui, sans-serif'; c.textAlign = 'center';
   for (let i = penFloats.length - 1; i >= 0; i--) {
@@ -12443,6 +12676,16 @@ const RULES = [
   ['✨', 'Событие недели', ['Каждую неделю одна стихия: её зверьки попадаются чаще, а эссенция этой стихии за поимку вдвое больше.',
     `Чаще — значит в ${EVENT_MULT} раза среди зверьков той же редкости: редких от этого больше не становится. Ни один зверёк не займёт больше ${Math.round(EVENT_SHARE_MAX * 100)}% появлений на локации.`,
     `Стихии идут по очереди: ${ESS_ORDER.map(k => ELEMENTS[k].icon).join(' ')} — 8 стихий за 8 недель. Название и значок события — на плашке на охоте.`]],
+  ['🗓', 'Сезонный путь', [`У каждого сезона свой путь из ${SP_TIERS} ступеней. Сезоны по календарю: весна — март–май, лето — июнь–август, осень — с 1 сентября по 19 ноября, зима — с 20 ноября до конца февраля.`,
+    `Очки: поимка +${SP_PTS.catch}, зверёк стихии недели ещё +${SP_PTS.event}, задание дня +${SP_PTS.quest}, все три задания дня ещё +${SP_PTS.questAll}, задание недели +${SP_PTS.week}.`,
+    `Первая ступень — ${SP_COST(0)} очков, последняя — ${SP_COST(SP_TIERS - 1)}, весь путь — ${fmt(Array.from({ length:SP_TIERS }, (_, i) => SP_COST(i)).reduce((s, v) => s + v, 0))} очков. Если играть по 20–30 минут в день, путь проходится за сезон.`,
+    'Награды: эссенции, зелья, два сезонных украшения для фермы и два титула. Украшение надевается в «Магазине» → «Красота» → «Сезонные украшения».',
+    `Если украшение или титул уже есть с прошлого года, вместо них дают ${SP_DUP} эссенции.`,
+    `Когда сезон кончится, незабранные награды ждут ещё ${SP_GRACE} дней на вкладке «Сезон», а потом зачисляются сами.`,
+    'Оформление можно переключить в настройках, но сезонный путь всегда идёт по календарю.']],
+  ['🌸', 'Времена года', ['Весной на поляне тюльпаны, цветущая вишня и лепестки, летом — подсолнухи, бабочки и пчёлы, осенью — листопад и тыквы, зимой — снег и снеговики.',
+    'На ферме у каждого сезона свои украшения по углам загона.',
+    'В «Меню» → «Настройки» можно выбрать любое время года или выключить оформление. «Авто» — по календарю.']],
   ['🗂', 'Цели коллекций', [`Собери половину коллекции (с округлением вверх) — получишь +${COLL_GOAL.halfEss} эссенции стихии коллекции.`,
     `Собери всю коллекцию — ещё +${COLL_GOAL.fullEss} эссенции, титул и рамку для профиля и альбома. Собранная коллекция в альбоме обведена рамкой.`,
     'Рамки за коллекции лежат в «Магазине» → «Красота» → «Рамка». Купить их за монеты нельзя, только собрать коллекцию.',
@@ -12603,6 +12846,7 @@ const HELP = {
     'Сегодня: календарь входа — подарок каждый день, 7 дней по кругу. Пропуск не сбрасывает.',
     'Там же 3 задания дня (за все три — бонус дня) и 3 задания недели: они обновляются в понедельник.',
     'Событие недели — плашка на охоте: зверьки одной стихии чаще, а её эссенция вдвое больше.',
+    'Сезон: путь из 30 ступеней на весну, лето, осень или зиму. Очки — за поимки и задания.',
     'Достижения: у каждого несколько ступеней, и награда растёт.']],
   profile:['Профиль ловца', () => ['Уровень растёт от опыта за игру: поимки, броски в центр, задания, арену, боссов, слияния и мини-игры. За монеты опыт не купить.',
     `Чем реже зверёк, тем больше опыта. Новый вид в альбоме — опыт ×${XP_GAIN.firstMult}.`,
@@ -13047,8 +13291,8 @@ function ensureQuests() {
   // этап 6а: выполненные, но не забранные вчерашние задания не пропадают — награды зачислятся сами
   if (save.quests && Array.isArray(save.quests.list)) {
     const left = save.quests.list.filter(q => questDef(q) && q.prog >= q.n && !q.claimed), all = save.quests.list.every(q => q.claimed || q.prog >= q.n);
-    if (left.length) addCarry({ coins:lvlCoins(COIN_BASE.quest) * left.length, xp:XP_GAIN.quest * left.length }, 'day');
-    if (left.length && all && !save.quests.bonus) addCarry({ coins:dayBonus(), shards:1, xp:XP_GAIN.questAll }, 'day');
+    if (left.length) addCarry({ coins:lvlCoins(COIN_BASE.quest) * left.length, xp:XP_GAIN.quest * left.length, pts:SP_PTS.quest * left.length }, 'day');
+    if (left.length && all && !save.quests.bonus) addCarry({ coins:dayBonus(), shards:1, xp:XP_GAIN.questAll, pts:SP_PTS.questAll }, 'day');
   }
   const picks = [];
   while (picks.length < 3 && pool.length) picks.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
@@ -13073,13 +13317,13 @@ function questProgress(type, amount = 1, ctx = {}) {
 function claimQuest(i) {
   const q = save.quests.list[i];
   if (!q || q.claimed || q.prog < q.n) return;
-  q.claimed = true;
+  q.claimed = true; addSP(SP_PTS.quest);
   const coins = lvlCoins(COIN_BASE.quest);
   save.coins += coins;
   let msg = `+${fmt(coins)} монет и ${XP_GAIN.quest} опыта ⭐`, xp = XP_GAIN.quest;
   if (!save.quests.bonus && save.quests.list.every(x => x.claimed)) {
     const extra = dayBonus();
-    save.quests.bonus = true; save.coins += extra; save.shards = (save.shards || 0) + 1; xp += XP_GAIN.questAll;
+    save.quests.bonus = true; save.coins += extra; save.shards = (save.shards || 0) + 1; xp += XP_GAIN.questAll; addSP(SP_PTS.questAll);
     msg += `. Бонус дня: +${fmt(extra)} монет, осколок глитча 🧩 и ${XP_GAIN.questAll} опыта`;
   }
   gainXp(xp);
@@ -13212,7 +13456,9 @@ function updateQuestDot() {
   const a = ACH.some(achClaimable);
   const st = storyAttention() || hiveAttention();
   const day = !!q || calReady() || weekClaimable();   // этап 6а: подарок дня и задания недели
-  dotWant.quests = !!(day || a || st); applyDots();
+  const sp = spReady();                                 // этап 6б: ступень сезонного пути
+  dotWant.quests = !!(day || a || st || sp); applyDots();
+  $('chipSeason').classList.toggle('dot', sp);
   $('chipStory').classList.toggle('dot', st);
   $('chipDaily').classList.toggle('dot', day); $('chipAch').classList.toggle('dot', a);
 }
@@ -16115,12 +16361,11 @@ function refreshPetsCount() {
 // Время года: «auto» — по дате, «autumn» и «winter» — всегда, «off» — без сезонного оформления
 function applySeason(rebuild) {
   const s = SEASON_PICK === 'auto' ? seasonByDate() : SEASON_PICK === 'off' ? '' : SEASON_PICK;
-  AUTUMN = s === 'autumn'; WINTER = s === 'winter';
+  AUTUMN = s === 'autumn'; WINTER = s === 'winter'; SPRING = s === 'spring'; SUMMER = s === 'summer';
   const root = document.documentElement;
-  if (AUTUMN) root.setAttribute('data-autumn', ''); else root.removeAttribute('data-autumn');
-  if (WINTER) root.setAttribute('data-winter', ''); else root.removeAttribute('data-winter');
+  for (const k of ['spring', 'summer', 'autumn', 'winter']) { if (s === k) root.setAttribute('data-' + k, ''); else root.removeAttribute('data-' + k); }
   const lg = document.querySelector('.logo');
-  lg.textContent = WINTER ? '❄️' : AUTUMN ? '🍁' : '✦'; lg.classList.toggle('emoji', AUTUMN || WINTER);
+  lg.textContent = { spring:'🌸', summer:'🌻', autumn:'🍁', winter:'❄️' }[s] || '✦'; lg.classList.toggle('emoji', !!s);
   for (const id of ['setSeason']) for (const b of $(id).querySelectorAll('button')) {
     const on = b.dataset.v === SEASON_PICK; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
   }
@@ -16130,8 +16375,9 @@ for (const id of ['setSeason']) $(id).addEventListener('click', e => {
   const b = e.target.closest('button[data-v]'); if (!b || b.dataset.v === SEASON_PICK) return;
   SEASON_PICK = b.dataset.v; save.flags.season = SEASON_PICK; persist();
   applySeason(true); sfx('tap');
-  toast(SEASON_PICK === 'auto' ? `Оформление по календарю: сейчас ${WINTER ? 'зима ❄' : AUTUMN ? 'осень 🍂' : 'лето ☀'}`
-    : SEASON_PICK === 'winter' ? 'Зима включена ❄' : SEASON_PICK === 'autumn' ? 'Осень включена 🍂' : 'Сезонное оформление выключено');
+  const SN = { spring:'весна 🌸', summer:'лето ☀', autumn:'осень 🍂', winter:'зима ❄' };
+  toast(SEASON_PICK === 'auto' ? `Оформление по календарю: сейчас ${SN[seasonByDate()]}`
+    : SEASON_PICK === 'off' ? 'Сезонное оформление выключено' : `Оформление: ${SN[SEASON_PICK]}. Сезонный путь всё равно идёт по календарю`);
 });
 $('soundToggle').checked = !muted;
 $('musicToggle').checked = musicOn;
@@ -16219,7 +16465,7 @@ const farmPager = makePager($('farmPager'), i => { if (i === 0) layoutPen(); if 
 const shopPager = makePager($('shopPager'));
 const albumPager = makePager($('albumPager'));
 makePager($('adminPager'));
-const questPager = makePager($('questPager'), i => { if (i === 0) renderStory(); });
+const questPager = makePager($('questPager'), i => { if (i === 0) renderStory(); if (i === 3) renderSeason(); });
 const gamesPager = makePager($('gamesPager'), i => { if (i === 0) renderArena(); if (i === 1) { layoutStars(); renderMiniInfo(); } });
 const PAGERS = { farm:farmPager, shop:shopPager, album:albumPager, quests:questPager, games:gamesPager };
 function rerenderCurrent() {
@@ -16371,6 +16617,7 @@ function drawStartScreen(dt) {
   c.stroke();
   if (WINTER) drawWinterSnow(c, stW, stH, T, Math.round(clamp(stW * stH / 9000, 30, 90)), clamp(stW / 400, 0.9, 1.6), 0.3);
   else if (AUTUMN) drawFallingLeaves(c, stW, stH, T, Math.round(clamp(stW / 30, 10, 26)), clamp(stW / 400, 0.9, 1.6));
+  else if (SPRING) drawPetals(c, stW, stH, T, Math.round(clamp(stW / 22, 14, 34)), clamp(stW / 400, 0.9, 1.6));
   for (const b of stBalls) {
     if (b.hop) {
       b.vy += 950 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
@@ -16756,6 +17003,7 @@ function titlesEarned() {
   if (save.flags.magnate) list.push({ id:'magnate', name:'Магнат' });
   for (const b of BEAUTY) if (b.cat === 'title' && save.beauty.own[b.id]) list.push({ id:b.id, name:b.name });
   for (const id of Object.keys(COLL_TITLE)) if (save.coll && save.coll[id] >= 2) list.push({ id:'c_' + id, name:COLL_TITLE[id] });
+  for (const id of Object.keys(STITLE_BY_ID)) if (save.sitems && save.sitems.titles[id]) list.push({ id, name:STITLE_BY_ID[id].name });
   return list;
 }
 // выбранный титул, а если не выбран или пропал — самый высокий за уровень
@@ -16789,6 +17037,7 @@ function goalNow() {
   const qs = save.quests && save.quests.day === playDay(save.quests.day) ? save.quests.list : [];
   if (qs.some(q => q.prog >= q.n && !q.claimed)) return { id:'quest', ico:'📋', txt:'Задание выполнено: забери награду', hot:true, go:() => showTab('quests', 1) };
   if (weekClaimable()) return { id:'week', ico:'📅', txt:'Задание недели выполнено: забери награду', hot:true, go:() => showTab('quests', 1) };
+  if (spReady()) return { id:'season', ico:SEASON_META[save.spath.id.split('-')[0]].icon, txt:'Сезонный путь: забери награду ступени', hot:true, go:() => showTab('quests', 3) };
   const a = ACH.find(achClaimable);
   if (a) return { id:'ach', ico:'🏆', txt:`Достижение «${a.name}»: забери награду`, hot:true, go:() => showTab('quests', 2) };
   if (mainNeedsFix()) return { id:'fix', ico:'🔧', txt:'Сфера сломалась: почини её в Магазине', go:() => showTab('shop', 0) };
@@ -17002,6 +17251,9 @@ $('adminCalReset').addEventListener('click', () => { save.cal = { n:0, last:'', 
 $('adminWeekNew').addEventListener('click', () => { const w = ensureWeek(); save.week = { id:w.id, idx:w.idx + 1, list:weekTasks(w.idx + 1) }; evPillKey = ''; pathAdminDone(`📅 Новые задания недели: ${save.week.list.map(q => WEEK_DEF[q.id].icon).join(' ')}`); });
 $('adminWeekDone').addEventListener('click', () => { for (const q of ensureWeek().list) q.prog = q.n; pathAdminDone('📅 Все задания недели выполнены: забери награды'); });
 $('adminEvNext').addEventListener('click', () => { const e = eventEl(); evForce = ESS_ORDER[(ESS_ORDER.indexOf(e) + 1) % ESS_ORDER.length]; evPillKey = ''; updateEventPill(); pathAdminDone(`✨ Теперь ${eventName()}`); });
+$('adminSP500').addEventListener('click', () => { addSP(500); pathAdminDone(`🗓 Очков сезона: ${fmt(save.spath.pts)}, ступень ${spTier(save.spath.pts)}`); });
+$('adminSPEnd').addEventListener('click', () => { const P = ensureSeason(); save.spath = { id:P.id, idx:P.idx, pts:0, got:0, prev:{ id:P.id, idx:P.idx, pts:P.pts, got:P.got, until:Date.now() + SP_GRACE * 864e5 } }; pathAdminDone('🗓 Сезон как будто закончился: награды ждут неделю на вкладке «Сезон»'); });
+$('adminSPGrace').addEventListener('click', () => { const P = ensureSeason(); if (!P.prev) { toast('Прошлого сезона с наградами нет'); return; } P.prev.until = Date.now() - 1; ensureSeason(); pathAdminDone(spNote ? 'Награды прошлого сезона зачислены' : 'Зачислять было нечего'); });
 $('adminDex50').addEventListener('click', () => { closeAdmin(); showTab('hunt'); if (!cr || cr.sp.chest || cr.sp.hiveItem) { toast('На поле нет зверька'); return; } for (let i = 0; i < 50; i++) { cr.grade = RING_NORMAL; onCaught(cr.sp, false); } toast(`+50 поимок: ${cr.sp.name}`, 'good'); });
 $('adminChest').addEventListener('click', () => { closeAdmin(); showTab('hunt'); spawn(chestSp(Math.random() < 0.5 ? 'gold' : 'silver')); });
 for (const k of ['giant', 'baby', 'runner', 'pack']) $('admin' + k[0].toUpperCase() + k.slice(1)).addEventListener('click', () => {
@@ -17140,6 +17392,7 @@ function renderBeauty() {
     if (C.id === 'frame') collFrameTiles(grid);
     card.append(grid); box.append(card);
   }
+  seasonDecoTiles(box);   // этап 6б
   if (box.closest('.page')) box.closest('.page').scrollTop = keepY;
 }
 
@@ -17782,7 +18035,7 @@ function weekTasks(idx) {
 function ensureWeek() {
   const W = save.week, w = playWeek(W && { key:W.id, idx:W.idx });
   if (!W || W.id !== w.key) {
-    if (W) { const el = ESS_ORDER[((W.idx % 8) + 8) % 8]; for (const q of W.list) if (q.prog >= q.n && !q.claimed) addCarry({ xp:WEEK_REWARD.xp, ess:{ [el]:WEEK_REWARD.ess } }, 'week'); weekNews = true; }
+    if (W) { const el = ESS_ORDER[((W.idx % 8) + 8) % 8]; for (const q of W.list) if (q.prog >= q.n && !q.claimed) addCarry({ xp:WEEK_REWARD.xp, ess:{ [el]:WEEK_REWARD.ess }, pts:SP_PTS.week }, 'week'); weekNews = true; }
     save.week = { id:w.key, idx:w.idx, list:weekTasks(w.idx) };   // запишется с ближайшим сохранением
   }
   return save.week;
@@ -17888,7 +18141,7 @@ function weekProgress(type, amount = 1) {
 function claimWeek(i) {
   const W = ensureWeek(), q = W.list[i]; if (!q || q.claimed || q.prog < q.n) return;
   q.claimed = true; const el = eventEl();
-  gainXp(WEEK_REWARD.xp); addEss(el, WEEK_REWARD.ess);
+  gainXp(WEEK_REWARD.xp); addEss(el, WEEK_REWARD.ess); addSP(SP_PTS.week);
   persist(); sfx('coin'); refreshWallet(true);
   toast(`📅 +${WEEK_REWARD.xp} опыта ⭐ и +${WEEK_REWARD.ess} ${ELEMENTS[el].icon} эссенции ${ELEMENTS[el].gen}`, 'good', 3000);
   renderQuests(); updateQuestDot(); goalSoon();
@@ -17940,8 +18193,8 @@ function openEventSheet() {
 }
 // ---- отложенные награды: задания, выполненные, но не забранные до смены дня или недели ----
 function addCarry(o, src) {
-  const c = save.carry || (save.carry = { xp:0, coins:0, shards:0, ess:{}, src:[] });
-  c.xp += o.xp || 0; c.coins += o.coins || 0; c.shards += o.shards || 0;
+  const c = save.carry || (save.carry = { xp:0, coins:0, shards:0, ess:{}, src:[], pts:0 });
+  c.xp += o.xp || 0; c.coins += o.coins || 0; c.shards += o.shards || 0; c.pts = (c.pts || 0) + (o.pts || 0);
   for (const [k, n] of Object.entries(o.ess || {})) c.ess[k] = (c.ess[k] || 0) + n;
   if (!c.src.includes(src)) c.src.push(src);
 }
@@ -17950,7 +18203,7 @@ function payCarry() {
   save.carry = null;
   save.coins += c.coins; save.shards = (save.shards || 0) + c.shards;
   for (const [k, n] of Object.entries(c.ess)) addEss(k, n);
-  gainXp(c.xp);
+  gainXp(c.xp); addSP(c.pts || 0);
   persist(); refreshWallet(true); renderOrbs();
   const parts = [c.coins ? `+${fmt(c.coins)} монет` : '', c.xp ? `+${fmt(c.xp)} опыта ⭐` : '', c.shards ? `осколок 🧩${c.shards > 1 ? ' ×' + c.shards : ''}` : '',
     ...ESS_ORDER.filter(k => c.ess[k]).map(k => `+${c.ess[k]} ${ELEMENTS[k].icon}`)].filter(Boolean);
@@ -17960,12 +18213,231 @@ function payCarry() {
 // ---- раз в полсекунды: наступил новый день или неделя — точки, цель, плашка ----
 var calWas = null;
 function dayTick() {
-  ensureWeek(); ensureQuests();   // сначала смена недели и дня (они откладывают незабранные награды), потом выплата
+  ensureWeek(); ensureQuests(); ensureSeason();   // сначала смена недели, дня и сезона (они откладывают незабранные награды), потом выплата
   if (save.carry) payCarry();
+  if (spNote) { const m = spNote; spNote = ''; persist(); refreshWallet(true); setTimeout(() => toast(m, 'good', 4600), 600); }
+  if (seasonNews) { const M = SEASON_META[seasonNews]; seasonNews = ''; persist(); updateQuestDot(); toast(`${M.icon} Начался новый сезон: ${M.name.toLowerCase()}! Новый сезонный путь — в «Заданиях» → «Сезон»${save.spath.prev ? '. Награды прошлого сезона ждут там же неделю' : ''}`, 'good', 4600); }
   const r = calReady();
   if (r !== calWas) { calWas = r; updateQuestDot(); goalSoon(); if (tab === 'quests') renderQuests(); }
   if (weekNews) { weekNews = false; evPillKey = ''; if (tab === 'quests') renderQuests(); toast(`✨ Новая неделя: ${ELEMENTS[eventEl()].icon} ${eventName()} и новые задания недели`, 'good', 3600); }
   updateEventPill();
+}
+
+/* ======================= СЕЗОННЫЙ ПУТЬ (этап 6б, версия 52) =======================
+   30 ступеней на сезон. Очки — за поимки, задания дня и недели и зверьков стихии недели (SP_PTS).
+   Сезон по календарю (seasonInfo), с защитой часов. Награды прошлого сезона ждут ещё SP_GRACE дней, потом зачисляются сами. */
+const SP_CUM = (() => { const a = [0]; for (let i = 0; i < SP_TIERS; i++) a.push(a[i] + SP_COST(i)); return a; })();   // SP_CUM[n] — очков до n-й ступени
+const spTier = pts => { let n = 0; while (n < SP_TIERS && pts >= SP_CUM[n + 1]) n++; return n; };
+function seasonById(id) { const [s, y] = id.split('-'), Y = +y; return seasonInfo(new Date(Y, { spring:3, summer:6, autumn:9, winter:11 }[s], 5).getTime()); }
+function playSeason(stored) {
+  const s = seasonInfo();
+  return stored && stored.id !== s.id && (clockBack() || s.idx < stored.idx) ? stored : s;
+}
+var seasonNews = '', spNote = '';
+function ensureSeason() {
+  const P = save.spath, s = playSeason(P && { id:P.id, idx:P.idx });
+  if (!P) { save.spath = { id:s.id, idx:s.idx, pts:0, got:0, prev:null }; return save.spath; }
+  if (P.id !== s.id) {
+    // новый сезон: старый путь — в «прошлый сезон» на SP_GRACE дней (если в нём есть что забрать)
+    if (P.prev) settleSP(P.prev);
+    const old = { id:P.id, idx:P.idx, pts:P.pts, got:P.got, until:seasonById(P.id).end + SP_GRACE * 864e5 };
+    save.spath = { id:s.id, idx:s.idx, pts:0, got:0, prev:spReadyN(old) ? old : null };
+    seasonNews = s.s;
+  }
+  const pv = save.spath.prev;
+  if (pv && !clockBack() && Date.now() >= pv.until) { settleSP(pv); save.spath.prev = null; }
+  return save.spath;
+}
+const spReadyN = P => { let n = 0; for (let i = 0; i < spTier(P.pts); i++) if (!(P.got & (1 << i))) n++; return n; };
+// что даёт ступень i в сезоне s (украшение и титул — если их ещё нет, иначе эссенция)
+// raw — без замены на эссенцию (для уже полученных ступеней: показываем, что было на ступени)
+function spReward(i, s, raw) {
+  const R = SP_REWARDS[i], el = ESS_ORDER[i % ESS_ORDER.length], I = SEASON_ITEMS[s];
+  if (R.deco != null) { const D = I.deco[R.deco]; return save.sitems.deco[D.id] && !raw ? { ess:SP_DUP, el, dup:D.name } : { deco:D }; }
+  if (R.title != null) { const id = `st_${s}${R.title + 1}`; return save.sitems.titles[id] && !raw ? { ess:SP_DUP, el, dup:`титул «${STITLE_BY_ID[id].name}»` } : { title:id }; }
+  if (R.pot) return { pot:R.pot, n:R.n };
+  return { ess:R.ess, el };
+}
+function spRewardText(r, short) {
+  if (r.deco) return short ? r.deco.icon : `${r.deco.icon} ${r.deco.name} на ферму`;
+  if (r.title) return short ? '🏅' : `🏅 титул «${STITLE_BY_ID[r.title].name}»`;
+  if (r.pot) return short ? '🧪' : `🧪 ${potTitle(r.pot)} ×${r.n}`;
+  return short ? ELEMENTS[r.el].icon : `+${r.ess} ${ELEMENTS[r.el].icon} эссенции ${ELEMENTS[r.el].gen}${r.dup ? ` (${r.dup} уже есть)` : ''}`;
+}
+function spGive(r) {
+  if (r.deco) save.sitems.deco[r.deco.id] = true;
+  else if (r.title) save.sitems.titles[r.title] = true;
+  else if (r.pot) save.pot[r.pot] = (save.pot[r.pot] || 0) + r.n;
+  else addEss(r.el, r.ess);
+}
+// забрать ступень i пути P (текущего или прошлого сезона); вернуть текст награды
+function spTake(P, i) {
+  if (i >= spTier(P.pts) || (P.got & (1 << i))) return '';
+  const r = spReward(i, P.id.split('-')[0]); spGive(r); P.got |= 1 << i;
+  return spRewardText(r);
+}
+// неделя после сезона прошла (или сезон сменился ещё раз): всё незабранное — само
+function settleSP(P) {
+  const got = []; for (let i = 0; i < spTier(P.pts); i++) { const t = spTake(P, i); if (t) got.push(t); }
+  if (got.length) spNote = `🎁 Награды сезонного пути «${SEASON_META[P.id.split('-')[0]].name}» зачислены сами: ${got.join(', ')}`;
+}
+function claimSP(prev, i) {
+  const P = ensureSeason(), Q = prev ? P.prev : P; if (!Q) return;
+  const list = i == null ? [...Array(SP_TIERS).keys()] : [i], got = [];
+  for (const k of list) { const t = spTake(Q, k); if (t) got.push(t); }
+  if (!got.length) return;
+  if (prev && !spReadyN(Q)) P.prev = null;
+  persist(); sfx('coin'); refreshWallet(true); renderOrbs(); updateShopDot(); buzz(20);
+  toast(got.length > 1 ? `🎁 Наград: ${got.length}. ${got.slice(0, 3).join(', ')}${got.length > 3 ? '…' : ''}` : `🎁 ${got[0]}`, 'good', 3600);
+  if (got.some(t => t.startsWith('🏅'))) setTimeout(() => toast('🏅 Новый титул — выбери его в профиле', 'good', 3000), 3700);
+  else if (got.some(t => / на ферму$/.test(t))) setTimeout(() => toast('🏡 Украшение надевается в «Магазине» → «Красота» → «Сезонные украшения»', 'good', 3600), 3700);
+  if (tab === 'quests') renderSeason();
+  updateQuestDot(); goalSoon();
+}
+// очки пути; о новой ступени — сообщение
+var spToastAt = 0;
+function addSP(n) {
+  if (!(n > 0)) return;
+  const P = ensureSeason(), before = spTier(P.pts);
+  P.pts = Math.min(1e7, P.pts + n);
+  const after = spTier(P.pts);
+  if (after > before) {
+    const now = Date.now();
+    if (now - spToastAt > 4000) { spToastAt = now; setTimeout(() => { sfx('rare'); toast(`${SEASON_META[P.id.split('-')[0]].icon} Сезонный путь: ступень ${after}! Награда ждёт в «Заданиях» → «Сезон»`, 'good', 3400); }, 2200); }
+    updateQuestDot(); goalSoon();
+  }
+  if (tab === 'quests' && questPager.index === 3) renderSeason();
+}
+const spReady = () => { const P = save.spath; return !!P && (spReadyN(P) > 0 || (!!P.prev && spReadyN(P.prev) > 0)); };
+const fmtDay = t => new Date(t).toLocaleDateString('ru-RU', { day:'numeric', month:'long' });
+function spRow(P, i, prev) {
+  const s = P.id.split('-')[0], got = !!(P.got & (1 << i)), r = spReward(i, s, got), reached = i < spTier(P.pts);
+  const row = document.createElement('div'); row.className = 'sp-row' + (got ? ' got' : reached ? ' ready' : '') + (r.deco || r.title ? ' big' : '');
+  const n = document.createElement('span'); n.className = 'sp-n'; n.textContent = i + 1;
+  const ic = document.createElement('span'); ic.className = 'sp-ico'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = spRewardText(r, true);
+  const t = document.createElement('div'); t.className = 'sp-txt';
+  const b = document.createElement('b'); b.textContent = r.ess ? spRewardText(r) : spRewardText(r).replace(/^\S+\s/u, '');
+  const sm = document.createElement('small'); sm.textContent = got ? '✓ получено' : reached ? 'можно забрать' : `${fmt(SP_CUM[i + 1])} очков`;
+  t.append(b, sm); row.append(n, ic, t);
+  if (reached && !got) row.append(makeBtn('Забрать', 'primary', () => claimSP(prev, i)));
+  return row;
+}
+function renderSeason() {
+  const box = $('seasonPage'); if (!box) return;
+  const P = ensureSeason(), s = P.id.split('-')[0], M = SEASON_META[s], info = seasonById(P.id), tier = spTier(P.pts), ready = spReadyN(P);
+  const keepY = box.closest('.page') ? box.closest('.page').scrollTop : 0;
+  box.innerHTML = '';
+  const hero = document.createElement('div'); hero.className = 'card sp-hero sp-' + s;
+  const head = document.createElement('div'); head.className = 'card-head';
+  const hb = document.createElement('b'); hb.textContent = `${M.icon} Сезонный путь: ${M.name.toLowerCase()}`;
+  const hp = document.createElement('span'); hp.className = 'pill'; hp.textContent = `до ${fmtDay(info.end - 864e5)}`;
+  head.append(hb, hp);
+  const lv = document.createElement('div'); lv.className = 'sp-lv';
+  const big = document.createElement('b'); big.textContent = `${tier}`; const of = document.createElement('small'); of.textContent = `из ${SP_TIERS} ступеней`;
+  lv.append(big, of);
+  const bar = document.createElement('div'); bar.className = 'prog big'; const fi = document.createElement('i');
+  const lo = SP_CUM[tier], hi = SP_CUM[Math.min(SP_TIERS, tier + 1)];
+  fi.style.width = `${tier >= SP_TIERS ? 100 : clamp((P.pts - lo) / (hi - lo), 0, 1) * 100}%`; bar.append(fi);
+  const nx = document.createElement('small'); nx.className = 'sp-next';
+  nx.textContent = tier >= SP_TIERS ? `Путь пройден! Очков: ${fmt(P.pts)}. Новый путь начнётся в следующем сезоне.` : `Очков: ${fmt(P.pts)} · до ступени ${tier + 1} ещё ${fmt(hi - P.pts)}`;
+  const how = document.createElement('small'); how.className = 'sp-how';
+  how.textContent = `Очки: поимка +${SP_PTS.catch}, зверёк стихии недели ещё +${SP_PTS.event}, задание дня +${SP_PTS.quest}, все три +${SP_PTS.questAll}, задание недели +${SP_PTS.week}.`;
+  hero.append(head, lv, bar, nx, how);
+  if (ready > 1) hero.append(makeBtn(`🎁 Забрать всё (${ready})`, 'primary wide', () => claimSP(false)));
+  box.append(hero);
+  if (P.prev && spReadyN(P.prev)) {
+    const pv = P.prev, PM = SEASON_META[pv.id.split('-')[0]];
+    const card = document.createElement('div'); card.className = 'card sp-prev';
+    const t = document.createElement('b'); t.textContent = `${PM.icon} Прошлый сезон: ${PM.name.toLowerCase()}`;
+    const sm = document.createElement('small'); sm.textContent = `Незабранных наград: ${spReadyN(pv)}. Забери их до ${fmtDay(pv.until - 864e5)} — потом они зачислятся сами.`;
+    card.append(t, sm, makeBtn('🎁 Забрать награды прошлого сезона', 'primary wide', () => claimSP(true)));
+    box.append(card);
+  }
+  const list = document.createElement('div'); list.className = 'sp-list';
+  for (let i = 0; i < SP_TIERS; i++) list.append(spRow(P, i, false));
+  box.append(list);
+  if (box.closest('.page')) box.closest('.page').scrollTop = keepY;
+}
+// ---- сезонные украшения на ферме: один надетый, купить нельзя ----
+function seasonDecoTiles(box) {
+  const card = document.createElement('div'); card.className = 'card';
+  const head = document.createElement('div'); head.className = 'card-head';
+  const hb = document.createElement('b'); hb.textContent = '🗓 Сезонные украшения';
+  const hs = document.createElement('span'); hs.className = 'pill'; hs.textContent = 'Из сезонного пути';
+  head.append(hb, hs); card.append(head);
+  const grid = document.createElement('div'); grid.className = 'bt-grid';
+  for (const [s, I] of Object.entries(SEASON_ITEMS)) for (const D of I.deco) {
+    const own = !!save.sitems.deco[D.id], on = save.sitems.on === D.id, M = SEASON_META[s], step = SP_REWARDS.findIndex(R => R.deco === I.deco.indexOf(D)) + 1;
+    const t = document.createElement('button'); t.type = 'button'; t.className = 'bt-tile' + (own ? ' own' : ' locked') + (on ? ' on' : ''); t.dataset.id = D.id;
+    const i = document.createElement('span'); i.className = 'bt-ico'; i.setAttribute('aria-hidden', 'true'); i.textContent = own ? D.icon : '🔒';
+    const n = document.createElement('b'); n.textContent = D.name;
+    const p = document.createElement('small'); p.className = 'bt-price'; p.textContent = on ? '✓ надето' : own ? 'надеть' : `${M.icon} ${M.name.toLowerCase()}, ступень ${step}`;
+    t.append(i, n, p);
+    t.setAttribute('aria-label', `${D.name}. ${on ? 'Надето' : own ? 'Есть, нажми, чтобы надеть' : `Даётся на ${step}-й ступени сезонного пути: ${M.name.toLowerCase()}`}`);
+    t.addEventListener('click', () => {
+      if (!own) { sfx('bad'); toast(`${D.icon} ${D.name}: награда ${step}-й ступени сезонного пути (${M.name.toLowerCase()}). Купить нельзя`); return; }
+      save.sitems.on = on ? '' : D.id; sfx('tap'); persist(); renderBeauty();
+      toast(on ? `${D.icon} ${D.name}: убрано с фермы` : `${D.icon} ${D.name}: теперь на ферме`, on ? '' : 'good');
+    });
+    grid.append(t);
+  }
+  card.append(grid); box.append(card);
+}
+function drawSeasonDeco(c, x0, x1, y0, y1, r) {
+  const id = save.sitems && save.sitems.on; if (!id) return;
+  const x = x0 + r * 0.2, y = lerp(y0, y1, 0.8), s = r * 1.2;
+  c.save();
+  c.fillStyle = 'rgba(0,0,0,0.18)'; c.beginPath(); c.ellipse(x, y + s * 0.05, s * 1.1, s * 0.25, 0, 0, TAU); c.fill();
+  if (id === 'sd_birdhouse') {
+    c.fillStyle = '#8d6e63'; c.fillRect(x - s * 0.08, y - s * 1.6, s * 0.16, s * 1.6);
+    c.fillStyle = '#ffcc80'; c.fillRect(x - s * 0.45, y - s * 2.3, s * 0.9, s * 0.75);
+    c.fillStyle = '#c62828'; c.beginPath(); c.moveTo(x - s * 0.6, y - s * 2.25); c.lineTo(x, y - s * 2.75); c.lineTo(x + s * 0.6, y - s * 2.25); c.closePath(); c.fill();
+    c.fillStyle = '#4e342e'; c.beginPath(); c.arc(x, y - s * 1.95, s * 0.15, 0, TAU); c.fill();
+    const hop = Math.abs(Math.sin(T * 3)) * s * 0.1;
+    c.fillStyle = '#5d4037'; c.beginPath(); c.ellipse(x + s * 0.32, y - s * 2.82 - hop, s * 0.2, s * 0.14, 0, 0, TAU); c.fill();
+    c.fillStyle = '#ff8a65'; c.beginPath(); c.arc(x + s * 0.32, y - s * 2.78 - hop, s * 0.08, 0, TAU); c.fill();
+  } else if (id === 'sd_sakura') drawBlossomTree(c, x, y, s * 1.3);
+  else if (id === 'sd_sunflowers') { drawSunflower(c, x - s * 0.4, y, s * 0.6, -0.15); drawSunflower(c, x, y + s * 0.05, s * 0.7, 0); drawSunflower(c, x + s * 0.45, y, s * 0.55, 0.15); }
+  else if (id === 'sd_pool') {
+    c.fillStyle = '#4fc3f7'; c.beginPath(); c.ellipse(x, y - s * 0.2, s * 1.1, s * 0.42, 0, 0, TAU); c.fill();
+    c.lineWidth = s * 0.18; c.strokeStyle = '#ff7043'; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,0.5)'; c.beginPath(); c.ellipse(x - s * 0.4, y - s * 0.3, s * 0.3, s * 0.06, 0, 0, TAU); c.fill();
+    const bob = Math.sin(T * 2) * s * 0.04;
+    c.fillStyle = '#ffeb3b'; c.beginPath(); c.ellipse(x + s * 0.25, y - s * 0.3 + bob, s * 0.28, s * 0.18, 0, 0, TAU); c.arc(x + s * 0.42, y - s * 0.48 + bob, s * 0.14, 0, TAU); c.fill();
+    c.fillStyle = '#ff9800'; c.beginPath(); c.moveTo(x + s * 0.54, y - s * 0.5 + bob); c.lineTo(x + s * 0.68, y - s * 0.46 + bob); c.lineTo(x + s * 0.54, y - s * 0.42 + bob); c.fill();
+  } else if (id === 'sd_apples') {
+    c.fillStyle = '#a1683a'; c.beginPath(); c.moveTo(x - s * 0.75, y - s * 0.65); c.lineTo(x + s * 0.75, y - s * 0.65); c.lineTo(x + s * 0.55, y); c.lineTo(x - s * 0.55, y); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(0,0,0,0.2)'; c.lineWidth = 1; for (const k of [0.25, 0.45]) { c.beginPath(); c.moveTo(x - s * 0.7, y - s * k); c.lineTo(x + s * 0.7, y - s * k); c.stroke(); }
+    for (const [dx, dy] of [[-0.42, -0.78], [-0.05, -0.85], [0.35, -0.78], [-0.22, -1.05], [0.15, -1.08]]) {
+      c.fillStyle = '#e53935'; c.beginPath(); c.arc(x + dx * s, y + dy * s, s * 0.22, 0, TAU); c.fill();
+      c.fillStyle = 'rgba(255,255,255,0.4)'; c.beginPath(); c.arc(x + dx * s - s * 0.07, y + dy * s - s * 0.07, s * 0.06, 0, TAU); c.fill();
+    }
+  } else if (id === 'sd_lantern') {
+    drawHarvestPumpkin(c, x, y, s * 0.9, 0);
+    const glow = 0.65 + 0.35 * Math.sin(T * 5) * (lowMotion() ? 0 : 1);
+    c.fillStyle = `rgba(255,213,79,${glow})`;
+    c.beginPath(); c.moveTo(x - s * 0.36, y - s * 0.55); c.lineTo(x - s * 0.2, y - s * 0.7); c.lineTo(x - s * 0.1, y - s * 0.52); c.fill();
+    c.beginPath(); c.moveTo(x + s * 0.36, y - s * 0.55); c.lineTo(x + s * 0.2, y - s * 0.7); c.lineTo(x + s * 0.1, y - s * 0.52); c.fill();
+    c.beginPath(); c.arc(x, y - s * 0.32, s * 0.25, 0.1, Math.PI - 0.1); c.fill();
+  } else if (id === 'sd_tree') {
+    c.fillStyle = '#6d4c41'; c.fillRect(x - s * 0.12, y - s * 0.4, s * 0.24, s * 0.4);
+    c.fillStyle = '#2e7d32';
+    for (const [w, yy] of [[0.95, -0.35], [0.75, -0.95], [0.52, -1.5]]) { c.beginPath(); c.moveTo(x - w * s, y + yy * s); c.lineTo(x, y + (yy - 0.85) * s); c.lineTo(x + w * s, y + yy * s); c.closePath(); c.fill(); }
+    const cols = ['#ff5252', '#ffeb3b', '#40c4ff', '#e040fb'];
+    [[-0.5, -0.5], [0.4, -0.6], [-0.25, -1.1], [0.3, -1.25], [0, -1.7], [-0.6, -0.4]].forEach(([dx, dy], i) => {
+      c.globalAlpha = lowMotion() || (Math.floor(T * 2) + i) % 3 ? 1 : 0.45; c.fillStyle = cols[i % 4]; c.beginPath(); c.arc(x + dx * s, y + dy * s, s * 0.1, 0, TAU); c.fill();
+    });
+    c.globalAlpha = 1; c.fillStyle = '#ffd54f'; starPath(c, x, y - s * 2.4, s * 0.22, 5, 0.45, 0); c.fill();
+  } else if (id === 'sd_sled') {
+    c.strokeStyle = '#8d6e63'; c.lineWidth = Math.max(1.5, s * 0.1); c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x - s * 0.9, y - s * 0.05); c.lineTo(x + s * 0.8, y - s * 0.05); c.quadraticCurveTo(x + s * 1.05, y - s * 0.05, x + s * 1.0, y - s * 0.3); c.stroke();
+    c.fillStyle = '#c62828'; c.fillRect(x - s * 0.85, y - s * 0.4, s * 1.6, s * 0.22);
+    for (const [dx, w, hh, col, rib] of [[-0.55, 0.6, 0.55, '#43a047', '#ffeb3b'], [0.15, 0.55, 0.75, '#1e88e5', '#ffffff'], [-0.25, 0.4, 0.38, '#ffca28', '#e53935']]) {
+      c.fillStyle = col; c.fillRect(x + dx * s, y - (0.4 + hh) * s, w * s, hh * s);
+      c.fillStyle = rib; c.fillRect(x + (dx + w / 2 - 0.05) * s, y - (0.4 + hh) * s, s * 0.1, hh * s); c.fillRect(x + dx * s, y - (0.4 + hh / 2 + 0.05) * s, w * s, s * 0.1);
+    }
+  }
+  c.restore();
 }
 
 function frame(now) {
@@ -18035,7 +18507,7 @@ function frame(now) {
 
 /* ======================= СТАРТ ======================= */
 // Раньше был только переключатель «Осень»: кто его выключил, тому и зиму не показываем
-SEASON_PICK = ['auto', 'autumn', 'winter', 'off'].includes(save.flags.season) ? save.flags.season : save.flags.autumn === false ? 'off' : 'auto';
+SEASON_PICK = ['auto', 'spring', 'summer', 'autumn', 'winter', 'off'].includes(save.flags.season) ? save.flags.season : save.flags.autumn === false ? 'off' : 'auto';
 applySeason(false);
 readColors();
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', readColors);
@@ -18084,6 +18556,8 @@ function welcomeToasts() {
   if (save.migrated) toast('Твои зверьки из прошлой версии уже на ферме', 'good', 3200);
   else if (offlineEarned > 0 && offline > 30) toast(`Пока тебя не было, ферма принесла ${fmt(offlineEarned)} монет`, 'good', 3200);
   else if (WINTER && !save.flags.winterHi) { save.flags.winterHi = true; persist(); toast('Зима пришла! Снегопад, снеговики и зимняя музыка ❄', 'good', 3400); }
+  else if (SPRING && !save.flags.springHi) { save.flags.springHi = true; persist(); toast('Весна пришла! На поляне тюльпаны и цветущая вишня 🌸', 'good', 3400); }
+  else if (SUMMER && !save.flags.summerHi) { save.flags.summerHi = true; persist(); toast('Лето пришло! На поляне подсолнухи, бабочки и пчёлы ☀', 'good', 3400); }
   else if (AUTUMN && !save.flags.autumnHi) { save.flags.autumnHi = true; persist(); toast('Осень пришла! На поляне листопад и тыквы урожая 🍂', 'good', 3400); }
 }
 persist();
