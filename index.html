@@ -1466,6 +1466,20 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
 .sp-row.got .sp-n{background:color-mix(in srgb,#43a047 30%,var(--surface-2));color:#2e7d32}
 #questPager .seg-tabs .chip{font-size:.8rem}
 
+/* ===== Этап 7а (версия 53): башня и босс недели ===== */
+.tw-hero,.wb-hero{display:flex;flex-direction:column;gap:8px}
+.tw-tries{display:flex;flex-direction:column;gap:2px}
+.tw-tries .tw-dots{font-size:1.05rem;letter-spacing:1px;color:#f9a825;font-weight:900}
+.tw-tries small{font-weight:800;color:var(--muted);font-size:.8rem;line-height:1.35}
+.tw-rule{font-weight:900}
+.ftile.boss-tile{border-color:#ffb300;background:color-mix(in srgb,#ffb300 12%,var(--surface))}
+.wb-def{display:flex;flex-direction:column;gap:6px}
+.wb-def>div{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:12px;background:var(--surface-2)}
+.wb-def b{font-weight:900;font-size:.9rem}
+.wb-def small{font-weight:800;color:var(--muted);font-size:.78rem}
+.wb-troph{font-weight:900;font-size:.9rem}
+#gamesPager .seg-tabs .chip{font-size:.8rem}
+
 /* глава «Улей» (версия 42) */
 .hive-pill{flex:none;display:flex;align-items:center;gap:4px;min-height:44px;padding:4px 10px;border-radius:12px;border:2px solid #f0a500;
   background:linear-gradient(135deg,#fff3c4,#ffd54f);color:#4a3200;font:inherit;font-weight:900;font-size:.82rem;cursor:pointer;white-space:nowrap;touch-action:manipulation;font-variant-numeric:tabular-nums}
@@ -1627,6 +1641,8 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
       <div class="chips seg-tabs" role="tablist" aria-label="Арена и звездопад">
         <button class="chip" type="button" role="tab"><span class="ci" aria-hidden="true">⚔</span>Арена</button>
         <button class="chip" type="button" role="tab"><span class="ci" aria-hidden="true">⭐</span>Звездопад</button>
+        <button class="chip" type="button" role="tab"><span class="ci" aria-hidden="true">🗼</span>Башня</button>
+        <button class="chip" type="button" role="tab"><span class="ci" aria-hidden="true">👑</span>Босс</button>
       </div>
       <div class="pages">
         <div class="page" role="tabpanel" id="arenaPage"></div>
@@ -1650,6 +1666,8 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
             </div>
           </div>
         </div>
+        <div class="page" role="tabpanel" id="towerPage"></div>
+        <div class="page" role="tabpanel" id="wbossPage"></div>
       </div>
     </div>
   </section>
@@ -1825,6 +1843,11 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
             <button class="btn" id="adminWeekDone" type="button">📅 Задания недели: всё выполнено</button>
             <button class="btn" id="adminEvNext" type="button">✨ Событие недели: следующая стихия (до перезагрузки)</button>
             <button class="btn" id="adminSP500" type="button">🗓 Сезонный путь: +500 очков</button>
+            <button class="btn" id="adminTowerTries" type="button">🗼 Башня: +5 попыток</button>
+            <button class="btn" id="adminTowerUp" type="button">🗼 Башня: +5 этажей пройдено</button>
+            <button class="btn" id="adminTowerReset" type="button">🗼 Башня: снова с 1-го этажа</button>
+            <button class="btn" id="adminWBossNext" type="button">👑 Босс недели: следующий (как будто новая неделя)</button>
+            <button class="btn" id="adminWBossAgain" type="button">👑 Босс недели: снять победу</button>
             <button class="btn" id="adminSPEnd" type="button">🗓 Сезон: как будто закончился (неделя на награды)</button>
             <button class="btn" id="adminSPGrace" type="button">🗓 Прошлый сезон: неделя прошла (зачислить само)</button>
             <button class="btn" id="adminGiant" type="button">🦣 Великан</button>
@@ -1989,7 +2012,7 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
             <div class="promo-row"><input id="promoInput" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" aria-label="Промокод"><button class="btn primary" id="promoBtn" type="button">Ввести</button></div>
           </div>
           <button class="link-btn" type="button" id="adminChip">🔒 Для разработчика</button>
-          <p class="version">Версия игры 52</p>
+          <p class="version">Версия игры 53</p>
             </div>
     <div class="start-card start-panel" id="rulesPanel" hidden>
       <div class="panel-head"><button class="btn back-btn" id="rulesBack" type="button">← Назад</button><h2>Правила</h2></div>
@@ -2003,7 +2026,7 @@ html[data-frame="fc_digital"]{--frame:repeating-linear-gradient(90deg,#00acc1 0 
             <div class="table-wrap"><table id="rules"></table></div>
           </div>
     </div>
-    <p class="start-ver">Версия игры 52</p>
+    <p class="start-ver">Версия игры 53</p>
   </div>
 </div>
 
@@ -2647,6 +2670,32 @@ const SEASON_ITEMS = {
   autumn:{ deco:[{ id:'sd_apples', icon:'🍎', name:'Корзина яблок' }, { id:'sd_lantern', icon:'🎃', name:'Тыквенный фонарь' }], titles:['Осенний ловец', 'Дух осени'] },
   winter:{ deco:[{ id:'sd_tree', icon:'🎄', name:'Ёлка' }, { id:'sd_sled', icon:'🛷', name:'Санки с подарками' }], titles:['Зимний ловец', 'Дух зимы'] },
 };
+/* ======================= БАШНЯ И БОСС НЕДЕЛИ: ЧИСЛА (этап 7а, версия 53) ======================= */
+// Башня: 50 этажей, бои по правилам арены. Бой тратит попытку; попыток 5 в день, неиспользованные копятся до 10
+const TOWER_FLOORS = 50, TOWER_TRIES = { day:5, max:10 };
+// Сила соперника на этаже: 36 на 1-м и +9 за этаж (на 50-м ≈ 480 — как у ★★★ божественного). Каждый 5-й этаж — босс ×1,5
+const towerPow = F => 36 + 9 * (F - 1), TOWER_BOSS = 1.5;
+// Награда за этаж: опыт и эссенция стихии этажа (ESS_ORDER по кругу); за этаж с боссом вдвое больше; за каждый 10-й — титул
+const towerXp = F => 30 + 6 * F, towerEss = F => 4 + Math.floor(F / 3);
+const TOWER_TITLES = [{ f:10, id:'tw10', name:'Ученик башни' }, { f:20, id:'tw20', name:'Боец башни' }, { f:30, id:'tw30', name:'Мастер башни' },
+  { f:40, id:'tw40', name:'Герой башни' }, { f:50, id:'tw50', name:'Легенда башни' }];
+// Условия этажей (с 3-го этажа, кроме этажей с боссом). Условие мешает — поэтому соперники с ним слабее (TOWER_RULE_K),
+// а при «только до редких» их сила не выше TOWER_RARE_CAP от силы редкого ★★★ — иначе высокие этажи было бы не пройти никакой коллекцией
+const TOWER_RULE_K = { max2:0.72, rare:1, ban:0.9, first:0.82, resist:0.9, distinct:0.9 }, TOWER_RARE_CAP = 0.85;
+const TOWER_RULES = {
+  max2:     { icon:'✌', text:() => 'В бой выходят только 2 бойца' },
+  rare:     { icon:'🌱', text:() => 'Только обычные, необычные и редкие зверьки' },
+  ban:      { icon:'🚫', text:el => `Без зверьков стихии ${ELEMENTS[el].icon} ${ELEMENTS[el].name}` },
+  first:    { icon:'⏩', text:() => 'Соперники бьют первыми' },
+  resist:   { icon:'🛡', text:el => `Соперники стойкие к стихии ${ELEMENTS[el].icon} ${ELEMENTS[el].name}: её удары вдвое слабее` },
+  distinct: { icon:'🎨', text:() => 'Все бойцы разных стихий' },
+};
+// Босс недели: один сильный зверь, у него три защиты (эти стихии бьют вдвое слабее) и одна слабость (бьёт в 1,5 раза сильнее).
+// Силу подбираем в начале недели примерками: лучшая команда игрока против этих защит побеждает примерно в WBOSS_WIN боёв из 100,
+// а взятые наугад — заметно реже. Так босс сильный у всех, а побеждают верные стихии
+const WBOSS_WIN = 0.6, WBOSS_RES = 0.5, WBOSS_WEAK = 1.5;
+const WBOSS_SPECIES = ['mammoth', 'whale', 'dragon', 'yeti', 'phoenix', 'angler', 'storm', 'galaxy'];
+const WBOSS_REWARD = { xp:500, ess:40, shards:1 };
 const SDECO_BY_ID = {}, STITLE_BY_ID = {};
 for (const [s, I] of Object.entries(SEASON_ITEMS)) { I.deco.forEach(d => { SDECO_BY_ID[d.id] = Object.assign({ s }, d); }); I.titles.forEach((name, i) => { STITLE_BY_ID[`st_${s}${i + 1}`] = { s, name }; }); }
 const WEEK_DEF = {
@@ -2958,6 +3007,7 @@ for (const b of BEAUTY) if (b.cat === 'title') TITLE_IDS.add(b.id);
 TITLE_IDS.add('magnate');
 for (const k of Object.keys(COLL_TITLE)) TITLE_IDS.add('c_' + k);   // титулы за собранные коллекции (версия 50)
 for (const id of Object.keys(STITLE_BY_ID)) TITLE_IDS.add(id);      // титулы сезонного пути (версия 52)
+for (const T of TOWER_TITLES) TITLE_IDS.add(T.id);                  // титулы башни (версия 53)
 // «Магнат»: у кого на момент обновления больше миллиарда — один раз титул и золотая статуя
 const MAGNATE_COINS = 1e9, BEAUTY_CONFIRM = 1e6;   // дорогие вещи покупаются со второго нажатия
 function cleanName(s) {
@@ -2987,7 +3037,7 @@ function freshSave() {
            arm:1, pen:1, pets:{}, inPen:{}, seen:{}, caught:0, flags:{}, luck:{}, evoMax:{}, evoV:2, shards:0, guardUntil:0, stolen:[], shepherdWins:0, loc:'meadow', ach:{}, quests:null,
            stats:{ perfect:0, curve:0, merges:0, maxCoins:100, arenaWins:0, feeds:0, pets:0 }, dust:0, spaceCaught:0, idleLeft:IDLE_FREE, actSec:0,
            arena:{ level:1 }, mood:0.7, moodT:Date.now(), playAt:0, deco:{}, mini:{ starsBest:0 }, shinySeen:{}, promoUsed:{}, story:{ ch:1, intro:{}, prog:[], beaten:{}, rematch:{}, loot:{}, dog:false, title:false }, hive:freshHive(),
-           path:{ xp:0, paid:1, shown:1, gift:null, v:1 }, name:'', title:'', ess:{}, maxT:Date.now(), clockPlay:0, beauty:{ own:{}, on:{} }, streak:{ n:0, t:0 }, dex:{}, dexGift:null, coll:{}, collGift:null, cal:{ n:0, last:'', got:0 }, calChest:null, week:null, carry:null, spath:null, sitems:{ deco:{}, titles:{}, on:'' }, last:Date.now() };
+           path:{ xp:0, paid:1, shown:1, gift:null, v:1 }, name:'', title:'', ess:{}, maxT:Date.now(), clockPlay:0, beauty:{ own:{}, on:{} }, streak:{ n:0, t:0 }, dex:{}, dexGift:null, coll:{}, collGift:null, cal:{ n:0, last:'', got:0 }, calChest:null, week:null, carry:null, spath:null, sitems:{ deco:{}, titles:{}, on:'' }, tower:{ floor:1, best:0, tries:TOWER_TRIES.day, day:'' }, wboss:{ id:'', idx:0, hp:0, atk:0, won:false, trophies:[] }, last:Date.now() };
 }
 const penCount = d => Object.values(d.inPen).reduce((s, n) => s + n, 0);
 // Зверьки хранятся по вариантам: 'puff' — обычный, 'puff@2' — ★, 'puff@3' — ★★, 'puff@4' — ★★★
@@ -3116,6 +3166,15 @@ function sanitize(d) {
   if (si.titles && typeof si.titles === 'object') for (const id of Object.keys(si.titles)) if (STITLE_BY_ID[id] && si.titles[id]) stt[id] = true;
   d.sitems = { deco:sd, titles:stt, on:sd[si.on] ? si.on : '' };
   if (d.title && d.title.startsWith('st_') && !stt[d.title]) d.title = '';
+  // башня и босс недели (версия 53)
+  const tw = d.tower && typeof d.tower === 'object' ? d.tower : {}, num = (v, a, b, def) => { const x = Math.floor(Number(v)); return Number.isFinite(x) ? clamp(x, a, b) : def; };
+  d.tower = { floor:num(tw.floor, 1, TOWER_FLOORS + 1, 1), best:num(tw.best, 0, TOWER_FLOORS, 0), tries:num(tw.tries, 0, TOWER_TRIES.max, TOWER_TRIES.day),
+    day:typeof tw.day === 'string' && /^\d{4}-\d{1,2}-\d{1,2}$/.test(tw.day) ? tw.day : '' };
+  d.tower.best = Math.max(d.tower.best, d.tower.floor - 1);
+  const wb = d.wboss && typeof d.wboss === 'object' ? d.wboss : {};
+  d.wboss = { id:typeof wb.id === 'string' && /^\d{4}-\d{1,2}-\d{1,2}$/.test(wb.id) ? wb.id : '', idx:num(wb.idx, -1e6, 1e6, 0), hp:num(wb.hp, 0, 1e7, 0), atk:num(wb.atk, 0, 1e6, 0), won:!!wb.won,
+    trophies:Array.isArray(wb.trophies) ? wb.trophies.filter(t => t && typeof t.w === 'string' && /^\d{4}-\d{1,2}-\d{1,2}$/.test(t.w) && SPECIES_BY_ID[t.sp]).slice(-300).map(t => ({ w:t.w, sp:t.sp })) : [] };
+  if (d.title && d.title.startsWith('tw') && !TOWER_TITLES.some(T => T.id === d.title && d.tower.best >= T.f)) d.title = '';
   // выполненные, но не забранные задания прошлого дня или недели — зачисляются сами (не отнимаем награды)
   const cr0 = d.carry && typeof d.carry === 'object' ? d.carry : null;
   d.carry = null;
@@ -3217,6 +3276,7 @@ function loadSave() {
         // календарь и неделя (версия 51): у старых сохранений календарь начинается с 1-го дня
         d.cal = s.cal; d.calChest = s.calChest; d.week = s.week; d.carry = s.carry;
         d.spath = s.spath; d.sitems = s.sitems;   // сезонный путь (версия 52): у старых сохранений начнётся с текущего сезона
+        d.tower = s.tower; d.wboss = s.wboss;      // башня и босс недели (версия 53): у старых сохранений — с 1-го этажа
         delete d.mini.digAt; delete d.mini.mazeBest; if (d.mini.plays) { delete d.mini.plays.dig; delete d.mini.plays.maze; }
         // версия 4 хранила эволюцию для всего вида: превращаем её в одного эволюционировавшего зверька
         if (s.evo && !s.evoMax) {
@@ -12676,6 +12736,15 @@ const RULES = [
   ['✨', 'Событие недели', ['Каждую неделю одна стихия: её зверьки попадаются чаще, а эссенция этой стихии за поимку вдвое больше.',
     `Чаще — значит в ${EVENT_MULT} раза среди зверьков той же редкости: редких от этого больше не становится. Ни один зверёк не займёт больше ${Math.round(EVENT_SHARE_MAX * 100)}% появлений на локации.`,
     `Стихии идут по очереди: ${ESS_ORDER.map(k => ELEMENTS[k].icon).join(' ')} — 8 стихий за 8 недель. Название и значок события — на плашке на охоте.`]],
+  ['🗼', 'Башня', [`${TOWER_FLOORS} этажей. На каждом — три соперника, бой по правилам арены: 3 на 3, стихии решают.`,
+    `Попыток ${TOWER_TRIES.day} в день; неиспользованные копятся до ${TOWER_TRIES.max}. Каждый бой — победа или нет — тратит одну попытку.`,
+    'С 3-го этажа у этажей бывают условия: только 2 бойца, без какой-то стихии, только до редких, все разных стихий, соперники бьют первыми или стойки к одной стихии.',
+    `Каждый 5-й этаж — босс: он в ${TOWER_BOSS} раза сильнее и выходит последним.`,
+    `За этаж — опыт и эссенция стихии этажа (за босса вдвое больше), за каждый 10-й — титул: ${TOWER_TITLES.map(t => `«${t.name}»`).join(', ')}.`]],
+  ['👑', 'Босс недели', ['Один сильный зверь на всю неделю. У него три защиты (удары этих стихий вдвое слабее) и одна слабость (её удары в полтора раза сильнее). Каждую неделю защиты новые.',
+    'Сила босса подбирается в начале недели под твоих лучших зверьков: команда верных стихий побеждает его примерно в 6 боях из 10, а взятые наугад — гораздо реже.',
+    `Пробовать можно сколько угодно: проигрыш ничего не отнимает. За победу раз в неделю: ${WBOSS_REWARD.xp} опыта, ${WBOSS_REWARD.ess} эссенции, осколок глитча и трофей.`,
+    'Это отдельная награда раз в неделю — не путай с боссами сюжета и их реваншем.']],
   ['🗓', 'Сезонный путь', [`У каждого сезона свой путь из ${SP_TIERS} ступеней. Сезоны по календарю: весна — март–май, лето — июнь–август, осень — с 1 сентября по 19 ноября, зима — с 20 ноября до конца февраля.`,
     `Очки: поимка +${SP_PTS.catch}, зверёк стихии недели ещё +${SP_PTS.event}, задание дня +${SP_PTS.quest}, все три задания дня ещё +${SP_PTS.questAll}, задание недели +${SP_PTS.week}.`,
     `Первая ступень — ${SP_COST(0)} очков, последняя — ${SP_COST(SP_TIERS - 1)}, весь путь — ${fmt(Array.from({ length:SP_TIERS }, (_, i) => SP_COST(i)).reduce((s, v) => s + v, 0))} очков. Если играть по 20–30 минут в день, путь проходится за сезон.`,
@@ -12840,7 +12909,9 @@ const HELP = {
     'Подбирай стихии: удар по слабой стихии ×1,6, по сильной ×0,65.',
     ...Object.values(ELEMENTS).map(e => `${e.icon} ${e.name} сильнее ${andList(e.strong.map(s => ELEMENTS[s].icon + ' ' + ELEMENTS[s].gen))}.`),
     'Пройденные уровни можно повторить стрелками ◀ ▶. Награды за повтор нет, но победа идёт в задания.',
-    'Звездопад: води пальцем, лови звёзды в корзинку и уворачивайся от туч.']],
+    'Звездопад: води пальцем, лови звёзды в корзинку и уворачивайся от туч.',
+    `Башня: ${TOWER_FLOORS} этажей по правилам арены, у этажей свои условия, каждый 5-й — босс. Попыток ${TOWER_TRIES.day} в день, копятся до ${TOWER_TRIES.max}.`,
+    'Босс недели: один сильный зверь с защитами от трёх стихий и одной слабостью. Проигрыш ничего не отнимает.']],
   quests:['Задания', () => ['Сюжет: главы с заданиями и боссами. Кнопка рядом с заданием ведёт туда, где его выполнить.',
     'Глава «Улей» тоже здесь, в «Сюжете».',
     'Сегодня: календарь входа — подарок каждый день, 7 дней по кругу. Пропуск не сбрасывает.',
@@ -13751,12 +13822,13 @@ function renderArena() {
 }
 // награда арены растёт с уровнем арены (раньше могла расти и от дохода фермы — это убрано в версии 45)
 const arenaReward = L => Math.round(300 * L * Math.pow(1.18, L));
-function simulate(teamA, teamB) {
+// opt.first — первыми бьют соперники (условие башни); def.res — стойкость или слабость к стихиям (башня, босс недели)
+function simulate(teamA, teamB, opt = {}) {
   const A = teamA.map(f => ({ ...f, hp:f.maxHp })), B = teamB.map(f => ({ ...f, hp:f.maxHp })), log = [];
-  let ia = 0, ib = 0, turn = 0;
-  while (ia < A.length && ib < B.length && turn < 300) {
+  let ia = 0, ib = 0, turn = opt.first ? 1 : 0;
+  while (ia < A.length && ib < B.length && turn < 301) {
     const aTurn = turn % 2 === 0, att = aTurn ? A[ia] : B[ib], def = aTurn ? B[ib] : A[ia];
-    const em = elemMult(att.el, def.el), crit = Math.random() < 0.1;
+    const em = elemMult(att.el, def.el) * (def.res && def.res[att.el] || 1), crit = Math.random() < 0.1;
     const dmg = Math.max(1, Math.round(att.atk * em * (0.85 + Math.random() * 0.3) * (crit ? 1.5 : 1)));
     def.hp = Math.max(0, def.hp - dmg);
     log.push({ type:'hit', side:aTurn ? 'A' : 'B', ia, ib, dmg, em, crit, hp:def.hp });
@@ -13846,6 +13918,7 @@ function startBattle() {
   const L = arenaLvl(), enemy = enemyTeam(L), sim = simulate(team, enemy);
   battle = { sim, team, enemy, L, i:0, t:0, ia:0, ib:0, hpA:team.map(f => f.maxHp), hpB:enemy.map(f => f.maxHp),
              floats:[], banner:'', bannerT:0, done:false, applied:false, faintSide:null };
+  $('battleTitle').textContent = '⚔ Бой на арене';
   $('battleSheet').hidden = false; $('battleResult').hidden = true; $('battleSkip').hidden = false;
   requestAnimationFrame(layoutBattle);
   sfx('rare');
@@ -13868,6 +13941,10 @@ function applyEvent(ev) {
 function finishBattle() {
   if (battle.done) return;
   battle.done = true;
+  if (battle.mode) {   // башня или босс недели (этап 7а)
+    (battle.mode === 'tower' ? towerDone : wbossDone)(battle.sim.win);
+    $('battleResult').hidden = false; $('battleSkip').hidden = true; return;
+  }
   const win = battle.sim.win, L = battle.L, replay = L < save.arena.level;
   let text;
   if (win && replay) {
@@ -13919,10 +13996,10 @@ function drawBattle(dt) {
     if (ev && !b.done && ev.type === 'hit' && ev.side !== side && b.applied) x += Math.sin(b.t * 60) * 4 * Math.max(0, 1 - (b.t - 0.3) * 3);
     if (ev && !b.done && ev.type === 'faint' && ev.side === side) { alpha = Math.max(0, 1 - b.t / 0.7); scale = 1 - 0.3 * (b.t / 0.8); }
     if (idx >= team.length) alpha = 0;
-    drawCreature(c, f.sp, x, yA, r, T + (side === 'A' ? 0 : 1.7), { stage:f.stage, alpha, scale });
+    drawCreature(c, f.sp, x, yA, r, T + (side === 'A' ? 0 : 1.7), { stage:f.stage, alpha, scale:scale * (f.big ? 1.3 : 1) });
     const hp = hps[Math.min(idx, team.length - 1)], bw = r * 2.6, bx = x0 - bw / 2, by = yA - r * 2.6;
     c.font = '900 13px Nunito, ui-rounded, system-ui, sans-serif'; c.textAlign = 'center';
-    const label = `${ELEMENTS[f.el].icon} ${f.sp.name}${f.stage > 1 ? ' ' + EVO_STARS[f.stage - 1] : ''}`;
+    const label = `${f.big ? '👑 ' : ''}${ELEMENTS[f.el].icon} ${f.sp.name}${f.stage > 1 ? ' ' + EVO_STARS[f.stage - 1] : ''}`;
     c.lineWidth = 4; c.strokeStyle = C.dark ? 'rgba(0,0,0,0.65)' : 'rgba(255,255,255,0.85)'; c.strokeText(label, x0, by - 8);
     c.fillStyle = C.dark ? '#ffffff' : '#3e2723'; c.fillText(label, x0, by - 8);
     c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(bx - 1, by - 1, bw + 2, 10);
@@ -13963,7 +14040,7 @@ $('battleSkip').addEventListener('click', () => {
   }
   finishBattle();
 });
-$('battleDone').addEventListener('click', () => { $('battleSheet').hidden = true; battle = null; renderArena(); });
+$('battleDone').addEventListener('click', () => { const m = battle && battle.mode; $('battleSheet').hidden = true; battle = null; if (m === 'tower') renderTower(); else if (m === 'wboss') renderWBoss(); else renderArena(); });
 
 /* ======================= СЮЖЕТ «БАНДА ПАСТУХА» =======================
    6 глав. В каждой три задания и бой с боссом. Боссы: Ворон Каркуша (крадёт ходы),
@@ -16466,7 +16543,7 @@ const shopPager = makePager($('shopPager'));
 const albumPager = makePager($('albumPager'));
 makePager($('adminPager'));
 const questPager = makePager($('questPager'), i => { if (i === 0) renderStory(); if (i === 3) renderSeason(); });
-const gamesPager = makePager($('gamesPager'), i => { if (i === 0) renderArena(); if (i === 1) { layoutStars(); renderMiniInfo(); } });
+const gamesPager = makePager($('gamesPager'), i => { if (i === 0) renderArena(); if (i === 1) { layoutStars(); renderMiniInfo(); } if (i === 2) renderTower(); if (i === 3) renderWBoss(); });
 const PAGERS = { farm:farmPager, shop:shopPager, album:albumPager, quests:questPager, games:gamesPager };
 function rerenderCurrent() {
   if (tab === 'farm') renderFarm();
@@ -16494,7 +16571,7 @@ function showTab(t, page) {
   if (t === 'shop') renderShop();
   if (t === 'album') { renderAlbum(); renderSongRow(); }
   if (t === 'quests') { renderStory(); renderQuests(); renderAch(); }
-  if (t === 'games') { renderArena(); layoutStars(); renderMiniInfo(); }
+  if (t === 'games') { renderArena(); layoutStars(); renderMiniInfo(); renderTower(); renderWBoss(); }
   if (t === 'profile') { nameEditing = false; renderProfile(); }
   $('lvlBtn').setAttribute('aria-expanded', String(t === 'profile'));
   if (t === 'hunt') refreshGoal();
@@ -17004,6 +17081,7 @@ function titlesEarned() {
   for (const b of BEAUTY) if (b.cat === 'title' && save.beauty.own[b.id]) list.push({ id:b.id, name:b.name });
   for (const id of Object.keys(COLL_TITLE)) if (save.coll && save.coll[id] >= 2) list.push({ id:'c_' + id, name:COLL_TITLE[id] });
   for (const id of Object.keys(STITLE_BY_ID)) if (save.sitems && save.sitems.titles[id]) list.push({ id, name:STITLE_BY_ID[id].name });
+  for (const T of TOWER_TITLES) if (save.tower && save.tower.best >= T.f) list.push({ id:T.id, name:T.name });
   return list;
 }
 // выбранный титул, а если не выбран или пропал — самый высокий за уровень
@@ -17251,6 +17329,11 @@ $('adminCalReset').addEventListener('click', () => { save.cal = { n:0, last:'', 
 $('adminWeekNew').addEventListener('click', () => { const w = ensureWeek(); save.week = { id:w.id, idx:w.idx + 1, list:weekTasks(w.idx + 1) }; evPillKey = ''; pathAdminDone(`📅 Новые задания недели: ${save.week.list.map(q => WEEK_DEF[q.id].icon).join(' ')}`); });
 $('adminWeekDone').addEventListener('click', () => { for (const q of ensureWeek().list) q.prog = q.n; pathAdminDone('📅 Все задания недели выполнены: забери награды'); });
 $('adminEvNext').addEventListener('click', () => { const e = eventEl(); evForce = ESS_ORDER[(ESS_ORDER.indexOf(e) + 1) % ESS_ORDER.length]; evPillKey = ''; updateEventPill(); pathAdminDone(`✨ Теперь ${eventName()}`); });
+$('adminTowerTries').addEventListener('click', () => { const T0 = ensureTower(); T0.tries = Math.min(TOWER_TRIES.max, T0.tries + 5); pathAdminDone(`🗼 Попыток: ${T0.tries}`); });
+$('adminTowerUp').addEventListener('click', () => { const T0 = ensureTower(); T0.floor = Math.min(TOWER_FLOORS + 1, T0.floor + 5); T0.best = Math.max(T0.best, T0.floor - 1); pathAdminDone(`🗼 Следующий этаж: ${Math.min(T0.floor, TOWER_FLOORS)}`); });
+$('adminTowerReset').addEventListener('click', () => { save.tower = { floor:1, best:0, tries:TOWER_TRIES.day, day:dayKey() }; pathAdminDone('🗼 Башня снова с 1-го этажа'); });
+$('adminWBossNext').addEventListener('click', () => { const B = ensureWBoss(); B.idx++; B.won = false; pathAdminDone(`👑 Новый босс: ${wbossInfo(B).sp.name}`); });
+$('adminWBossAgain').addEventListener('click', () => { ensureWBoss().won = false; pathAdminDone('👑 Босса недели можно победить снова'); });
 $('adminSP500').addEventListener('click', () => { addSP(500); pathAdminDone(`🗓 Очков сезона: ${fmt(save.spath.pts)}, ступень ${spTier(save.spath.pts)}`); });
 $('adminSPEnd').addEventListener('click', () => { const P = ensureSeason(); save.spath = { id:P.id, idx:P.idx, pts:0, got:0, prev:{ id:P.id, idx:P.idx, pts:P.pts, got:P.got, until:Date.now() + SP_GRACE * 864e5 } }; pathAdminDone('🗓 Сезон как будто закончился: награды ждут неделю на вкладке «Сезон»'); });
 $('adminSPGrace').addEventListener('click', () => { const P = ensureSeason(); if (!P.prev) { toast('Прошлого сезона с наградами нет'); return; } P.prev.until = Date.now() - 1; ensureSeason(); pathAdminDone(spNote ? 'Награды прошлого сезона зачислены' : 'Зачислять было нечего'); });
@@ -18213,7 +18296,7 @@ function payCarry() {
 // ---- раз в полсекунды: наступил новый день или неделя — точки, цель, плашка ----
 var calWas = null;
 function dayTick() {
-  ensureWeek(); ensureQuests(); ensureSeason();   // сначала смена недели, дня и сезона (они откладывают незабранные награды), потом выплата
+  ensureWeek(); ensureQuests(); ensureSeason(); ensureTower(); ensureWBoss();   // сначала смена недели, дня и сезона (они откладывают незабранные награды), потом выплата
   if (save.carry) payCarry();
   if (spNote) { const m = spNote; spNote = ''; persist(); refreshWallet(true); setTimeout(() => toast(m, 'good', 4600), 600); }
   if (seasonNews) { const M = SEASON_META[seasonNews]; seasonNews = ''; persist(); updateQuestDot(); toast(`${M.icon} Начался новый сезон: ${M.name.toLowerCase()}! Новый сезонный путь — в «Заданиях» → «Сезон»${save.spath.prev ? '. Награды прошлого сезона ждут там же неделю' : ''}`, 'good', 4600); }
@@ -18438,6 +18521,252 @@ function drawSeasonDeco(c, x0, x1, y0, y1, r) {
     }
   }
   c.restore();
+}
+
+/* ======================= БАШНЯ И БОСС НЕДЕЛИ (этап 7а, версия 53) =======================
+   Бои — по правилам арены (simulate): 3 на 3, стихии. Башня — 50 этажей с условиями, попытки копятся по дням.
+   Босс недели — один сильный зверь с защитами, которые меняются каждую неделю. Числа — TOWER_…, WBOSS_… в начале файла. */
+const dayDiff = (a, b) => { const p = k => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((p(b) - p(a)) / 864e5); };
+// ---- попытки башни: +5 в каждый новый день (с защитой часов), не больше 10 ----
+function ensureTower() {
+  const T0 = save.tower, d = playDay(T0.day);
+  if (T0.day !== d) {
+    if (T0.day) { const n = Math.max(1, dayDiff(T0.day, d)); T0.tries = Math.min(TOWER_TRIES.max, T0.tries + TOWER_TRIES.day * n); }
+    T0.day = d;
+  }
+  return T0;
+}
+// ---- этаж: соперники (как на арене, но своя сила), условие, стихия награды ----
+const RARE3 = () => fPower(fighterOf(SPECIES.find(s => s.rarity === 'rare'), EVO_MAX));
+function towerFloor(F) {
+  const rnd = rng(F * 104729 + 31), pool = arenaPool(), used = new Set(), boss = F % 5 === 0, ks = [0.9, 1, 1.1];
+  for (let i = ks.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [ks[i], ks[j]] = [ks[j], ks[i]]; }
+  const kinds = Object.keys(TOWER_RULES), kind = F >= 3 && !boss ? kinds[Math.floor(rnd() * kinds.length)] : null;
+  const ruleK = kind ? TOWER_RULE_K[kind] : 1, cap = kind === 'rare' ? RARE3() * TOWER_RARE_CAP : Infinity;
+  const enemy = ks.map((k, i) => {
+    const big = boss && i === 2, target = Math.min(cap, towerPow(F) * ruleK) * k * (big ? TOWER_BOSS : 1), free = pool.filter(c => !used.has(c.sp.id));
+    let cands = free.filter(c => c.p <= target && c.p >= target * 0.66);
+    if (!cands.length) cands = free.slice().sort((a, b) => Math.abs(a.p - target) - Math.abs(b.p - target)).slice(0, 3);
+    const c = cands[Math.floor(rnd() * cands.length)]; used.add(c.sp.id);
+    const f = fighterOf(c.sp, c.st, target / c.p); if (big) f.big = true;
+    return f;
+  });
+  // условие: стихия для «без стихии» и «стойкие» — та, что сильна против соперников (иначе условие ничего бы не меняло)
+  let rule = null;
+  if (kind) {
+    const good = ESS_ORDER.filter(el => enemy.some(e => elemMult(el, e.el) > 1));
+    rule = { kind, el:good.length ? good[Math.floor(rnd() * good.length)] : ESS_ORDER[F % 8] };
+    if (kind === 'resist') for (const e of enemy) e.res = { [rule.el]:0.5 };
+  }
+  return { F, enemy, rule, boss, el:ESS_ORDER[F % ESS_ORDER.length] };
+}
+const ruleText = r => r ? `${TOWER_RULES[r.kind].icon} ${TOWER_RULES[r.kind].text(r.el)}` : '';
+// можно ли взять этого зверька при условии; maxN — сколько бойцов
+function ruleAllows(r, v) {
+  if (!r) return true;
+  if (r.kind === 'rare') return RARITY_ORDER.indexOf(v.sp.rarity) >= 0 && RARITY_ORDER.indexOf(v.sp.rarity) <= RARITY_ORDER.indexOf('rare');
+  if (r.kind === 'ban') return essOf(v.sp) !== r.el;
+  return true;
+}
+const ruleMax = r => r && r.kind === 'max2' ? 2 : 3;
+// команда подходит под условие? (вернёт причину, если нет)
+function ruleCheck(r, keys) {
+  if (!keys.length) return 'Сначала выбери зверьков в команду';
+  if (keys.length > ruleMax(r)) return `Можно только ${ruleMax(r)} бойца`;
+  if (r && keys.some(k => !ruleAllows(r, parseKey(k)))) return 'Кто-то в команде не подходит под условие этажа';
+  if (r && r.kind === 'distinct' && new Set(keys.map(k => essOf(parseKey(k).sp))).size < keys.length) return 'Нужны бойцы разных стихий';
+  return '';
+}
+// ---- общий экран команды для башни и босса: соперники, своя команда, выбор бойцов ----
+const towerTeam = [], wbossTeam = [];
+function pickBest(team, enemy, allowed, max) {
+  const pool = [];
+  for (const v of VARIANTS) if (allowed(v)) for (let i = 0; i < Math.min(3, save.pets[v.key] || 0); i++) pool.push(v);
+  team.length = 0;
+  const els = new Set();
+  for (const e of enemy.length >= max ? enemy.slice(0, max) : [...enemy, ...enemy, ...enemy].slice(0, max)) {
+    let best = -1, bi = -1;
+    pool.forEach((v, i) => {
+      const f = fighterOf(v.sp, v.stage), res = e.res && e.res[f.el] || 1;
+      const s = fPower(f) * elemMult(f.el, e.el) * res / elemMult(e.el, f.el) * (allowed.distinct && els.has(f.el) ? 0 : 1);
+      if (s > best) { best = s; bi = i; }
+    });
+    if (bi >= 0 && best > 0) { const v = pool.splice(bi, 1)[0]; team.push(v.key); els.add(essOf(v.sp)); }
+  }
+}
+function teamPanel(pg, o) {
+  for (let i = o.team.length - 1; i >= 0; i--) if (!((save.pets[o.team[i]] || 0) >= o.team.filter(k => k === o.team[i]).length) || !o.allowed(parseKey(o.team[i]))) o.team.splice(i, 1);
+  while (o.team.length > o.max) o.team.pop();
+  const c1 = cardWith(o.enemyTitle, o.enemyPill);
+  if (o.lead) { const p = document.createElement('p'); p.className = 'sub'; p.textContent = o.lead; c1.append(p); }
+  for (const x of o.notes || []) { const p = document.createElement('p'); p.className = 'arena-note tw-rule'; p.textContent = x; c1.append(p); }
+  const er = document.createElement('div'); er.className = 'ftiles';
+  for (const f of o.enemy) { const t = fTile(f); if (f.big) t.classList.add('boss-tile'); er.append(t); }
+  c1.append(er);
+  const c2 = cardWith('🛡 Твоя команда', `${o.team.length} из ${o.max}`);
+  const tr = document.createElement('div'); tr.className = 'ftiles';
+  for (let i = 0; i < o.max; i++) {
+    const k = o.team[i];
+    if (!k) { const e = document.createElement('div'); e.className = 'ftile empty'; e.textContent = `Место ${i + 1}`; tr.append(e); continue; }
+    const v = parseKey(k), x = document.createElement('button');
+    x.type = 'button'; x.className = 'f-x'; x.textContent = '✕'; x.setAttribute('aria-label', 'Убрать из команды');
+    x.addEventListener('click', () => { o.team.splice(i, 1); o.rerender(); });
+    const f = fighterOf(v.sp, v.stage), tile = fTile(f, x), e = o.enemy[Math.min(i, o.enemy.length - 1)];
+    const em = elemMult(f.el, e.el) * (e.res && e.res[f.el] || 1);
+    if (Math.abs(em - 1) > 0.01) { const hint = document.createElement('div'); hint.className = 'f-meta'; hint.textContent = em > 1 ? '↑ сильнее соперника' : '↓ слабее соперника'; tile.append(hint); }
+    tr.append(tile);
+  }
+  const why = o.block || ruleCheck(o.rule, o.team);
+  const rb = document.createElement('div'); rb.className = 'fight-row';
+  const fight = makeBtn(o.fightText, 'fight-btn', () => { const w = o.block || ruleCheck(o.rule, o.team); if (w) { sfx('bad'); toast(w, 'bad'); return; } o.onFight(); });
+  fight.disabled = !!why;
+  rb.append(makeBtn('Подобрать лучших', '', () => { pickBest(o.team, o.enemy, Object.assign(v => o.allowed(v), { distinct:o.rule && o.rule.kind === 'distinct' }), o.max); sfx('tap'); o.rerender(); }), fight);
+  const rw = document.createElement('p'); rw.className = why && o.team.length ? 'arena-note' : 'sub'; rw.textContent = why && o.team.length ? why : o.reward;
+  c2.append(tr, rb, rw);
+  const c3 = cardWith('🐾 Выбери бойцов');
+  const cands = VARIANTS.filter(v => (save.pets[v.key] || 0) > 0 && o.allowed(v)).map(v => ({ v, f:fighterOf(v.sp, v.stage) })).sort((a, b) => fPower(b.f) - fPower(a.f)).slice(0, 20);
+  if (!cands.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Пока некого выставить под это условие. Поймай зверьков на охоте.'; c3.append(p); }
+  const list = document.createElement('div'); list.className = 'list';
+  for (const { v, f } of cands) {
+    const row = document.createElement('div'); row.className = 'exp-cand';
+    const mid = document.createElement('div');
+    const nm = document.createElement('div'); nm.className = 'q-title'; nm.textContent = keyName(v.key);
+    const m = document.createElement('div'); m.className = 'q-meta'; m.textContent = `${ELEMENTS[f.el].icon} ${ELEMENTS[f.el].name}, сила ${fmt(fPower(f))}, есть ${save.pets[v.key]}`;
+    mid.append(nm, m);
+    const b = makeBtn('Взять', 'primary', () => { if (o.team.length < o.max) { o.team.push(v.key); o.rerender(); } });
+    b.disabled = o.team.length >= o.max || o.team.filter(k => k === v.key).length >= save.pets[v.key];
+    row.append(creatureIcon(v.sp, 40, false, v.stage), mid, b); list.append(row);
+  }
+  c3.append(list);
+  pg.append(c1, c2, c3);
+}
+// бой по правилам арены, но для башни или босса
+function startModeBattle(mode, keys, enemy, opt) {
+  const team = queenBoost(keys.map(k => { const v = parseKey(k); return fighterOf(v.sp, v.stage); }));
+  const sim = simulate(team, enemy, opt);
+  battle = { sim, team, enemy, L:0, mode, opt, i:0, t:0, ia:0, ib:0, hpA:team.map(f => f.maxHp), hpB:enemy.map(f => f.maxHp), floats:[], banner:'', bannerT:0, done:false, applied:false, faintSide:null };
+  $('battleTitle').textContent = opt.title;
+  $('battleSheet').hidden = false; $('battleResult').hidden = true; $('battleSkip').hidden = false;
+  requestAnimationFrame(layoutBattle); sfx('rare');
+}
+// ---- башня ----
+function renderTower() {
+  const pg = $('towerPage'); if (!pg) return;
+  const T0 = ensureTower(), keepY = pg.scrollTop; pg.innerHTML = '';
+  const hero = document.createElement('div'); hero.className = 'card tw-hero';
+  const done = T0.floor > TOWER_FLOORS, F = Math.min(T0.floor, TOWER_FLOORS);
+  const head = document.createElement('div'); head.className = 'card-head';
+  const hb = document.createElement('b'); hb.textContent = '🗼 Башня';
+  const hp = document.createElement('span'); hp.className = 'pill'; hp.textContent = done ? 'пройдена!' : `этаж ${F} из ${TOWER_FLOORS}`;
+  head.append(hb, hp);
+  const bar = document.createElement('div'); bar.className = 'prog big'; const fi = document.createElement('i'); fi.style.width = `${(T0.floor - 1) / TOWER_FLOORS * 100}%`; bar.append(fi);
+  const tries = document.createElement('div'); tries.className = 'tw-tries';
+  tries.innerHTML = '<span class="tw-dots" aria-hidden="true"></span><small></small>';
+  tries.querySelector('.tw-dots').textContent = '⚡'.repeat(T0.tries) + '·'.repeat(TOWER_TRIES.max - T0.tries);
+  tries.querySelector('small').textContent = `Попыток: ${T0.tries} из ${TOWER_TRIES.max}. Каждый день +${TOWER_TRIES.day}, неиспользованные копятся до ${TOWER_TRIES.max}. Бой тратит одну попытку.`;
+  const nt = TOWER_TITLES.find(t => t.f > T0.best), note = document.createElement('small'); note.className = 'sp-how';
+  note.textContent = `Лучший этаж: ${T0.best}. ${nt ? `На ${nt.f}-м этаже — титул «${nt.name}».` : 'Все титулы башни твои!'} Каждый 5-й этаж — босс.`;
+  hero.append(head, bar, tries, note); pg.append(hero);
+  if (done) { const p = document.createElement('div'); p.className = 'empty-card'; p.innerHTML = '<span class="ec-ico">🏆</span><b>Башня пройдена!</b><span>Все 50 этажей позади. Ты — Легенда башни.</span>'; pg.append(p); pg.scrollTop = keepY; return; }
+  const FL = towerFloor(F), mult = FL.boss ? 2 : 1, E = ELEMENTS[FL.el];
+  teamPanel(pg, { team:towerTeam, enemy:FL.enemy, rule:FL.rule, max:ruleMax(FL.rule), allowed:v => ruleAllows(FL.rule, v),
+    enemyTitle:FL.boss ? `👑 Этаж ${F}: босс` : `⚔ Этаж ${F}`, enemyPill:FL.boss ? 'босс этажа' : FL.rule ? 'с условием' : '',
+    lead:FL.boss ? 'На каждом 5-м этаже ждёт босс: он сильнее остальных в полтора раза и выходит последним.' : '',
+    notes:FL.rule ? [ruleText(FL.rule)] : [],
+    fightText:'⚔ В бой!', block:T0.tries <= 0 ? `Попытки кончились: завтра будет +${TOWER_TRIES.day}` : '',
+    reward:`За этаж: ${towerXp(F) * mult} опыта ⭐ и ${towerEss(F) * mult} ${E.icon} эссенции ${E.gen}${FL.boss ? ' (босс — вдвое больше)' : ''}${F % 10 === 0 ? ` и титул «${TOWER_TITLES.find(t => t.f === F).name}»` : ''}.`,
+    rerender:renderTower,
+    onFight:() => { const T1 = ensureTower(); if (T1.tries <= 0) return; T1.tries--; persist(); startModeBattle('tower', towerTeam.slice(), FL.enemy, { first:FL.rule && FL.rule.kind === 'first', title:`🗼 Башня, этаж ${F}`, F }); } });
+  pg.scrollTop = keepY;
+}
+function towerDone(win) {
+  const F = battle.opt.F, FL = towerFloor(F), mult = FL.boss ? 2 : 1, T0 = save.tower;
+  if (win && T0.floor === F) {
+    const xp = towerXp(F) * mult, es = towerEss(F) * mult, E = ELEMENTS[FL.el];
+    T0.floor = F + 1; T0.best = Math.max(T0.best, F);
+    gainXp(xp); addEss(FL.el, es);
+    const tt = TOWER_TITLES.find(t => t.f === F);
+    persist(); refreshWallet(true); sfx('evo');
+    $('battleResTitle').textContent = `🏆 Этаж ${F} пройден!`;
+    $('battleResText').textContent = `+${xp} опыта ⭐ и +${es} ${E.icon} эссенции ${E.gen}.${tt ? ` Новый титул: «${tt.name}» — выбери его в профиле.` : ''} ${F < TOWER_FLOORS ? `Дальше этаж ${F + 1}.` : 'Башня пройдена целиком!'}`;
+  } else if (win) {
+    sfx('win'); $('battleResTitle').textContent = '🏆 Победа!'; $('battleResText').textContent = 'Этот этаж уже пройден.';
+  } else {
+    sfx('bad');
+    $('battleResTitle').textContent = '💥 Поражение';
+    $('battleResText').textContent = `Этаж ${F} пока не сдался. Попробуй другие стихии или поставь сильного первым. Попыток осталось: ${T0.tries}.`;
+  }
+}
+// ---- босс недели ----
+function ensureWBoss() {
+  const W = ensureWeek(), B = save.wboss;
+  if (B.id !== W.id) {
+    save.wboss = { id:W.id, idx:W.idx, hp:0, atk:0, won:false, trophies:B.trophies };
+    wbossTune(save.wboss);
+  }
+  return save.wboss;
+}
+// сила босса: примерками подбираем множитель, при котором лучшая команда игрока против его защит побеждает ≈ в WBOSS_WIN боёв
+function wbossTune(B) {
+  const I = wbossInfo(B), proto = { sp:I.sp, stage:EVO_MAX, el:essOf(I.sp), maxHp:1, atk:1, big:true, res:{ [I.weak]:WBOSS_WEAK } };
+  for (const el of I.res) proto.res[el] = WBOSS_RES;
+  const keys = []; pickBest(keys, [proto], v => !v.sp.solo, 3);
+  const A = keys.length ? keys.map(k => { const v = parseKey(k); return fighterOf(v.sp, v.stage); }) : [fighterOf(SPECIES_BY_ID.puff, 1)];
+  const hp = A.reduce((s, f) => s + f.maxHp, 0) / A.length, atk = A.reduce((s, f) => s + f.atk, 0) / A.length;
+  let lo = 0.8, hi = 6;
+  for (let it = 0; it < 12; it++) {
+    const m = (lo + hi) / 2, boss = Object.assign({}, proto, { maxHp:Math.round(hp * m), atk:Math.round(atk * m) });
+    let w = 0; for (let i = 0; i < 80; i++) if (simulate(A, [boss]).win) w++;
+    if (w / 80 > WBOSS_WIN) lo = m; else hi = m;
+  }
+  B.hp = Math.max(1, Math.round(hp * lo)); B.atk = Math.max(1, Math.round(atk * lo));
+}
+function wbossInfo(B = ensureWBoss()) {
+  const i = ((B.idx % 8) + 8) % 8, sp = SPECIES_BY_ID[WBOSS_SPECIES[i]], o = (B.idx * 5 + 2) % 8, at = k => ESS_ORDER[((o + k) % 8 + 8) % 8];
+  return { sp, weak:at(0), res:[at(2), at(4), at(6)] };
+}
+function wbossFighter() {
+  const B = ensureWBoss(); if (!(B.hp > 0)) wbossTune(B);
+  const I = wbossInfo(B), f = { sp:I.sp, stage:EVO_MAX, el:essOf(I.sp), maxHp:B.hp, atk:B.atk, big:true, res:{ [I.weak]:WBOSS_WEAK } };
+  for (const el of I.res) f.res[el] = WBOSS_RES;
+  return f;
+}
+function renderWBoss() {
+  const pg = $('wbossPage'); if (!pg) return;
+  const B = ensureWBoss(), I = wbossInfo(B), boss = wbossFighter(), keepY = pg.scrollTop; pg.innerHTML = '';
+  const hero = document.createElement('div'); hero.className = 'card wb-hero';
+  const head = document.createElement('div'); head.className = 'card-head';
+  const hb = document.createElement('b'); hb.textContent = `👑 Босс недели: ${I.sp.name}`;
+  const hp = document.createElement('span'); hp.className = 'pill'; hp.textContent = B.won ? '✓ побеждён' : 'до понедельника';
+  head.append(hb, hp);
+  const df = document.createElement('div'); df.className = 'wb-def';
+  const row = (ico, title, els, txt) => { const r = document.createElement('div'); const b = document.createElement('b'); b.textContent = `${ico} ${title}: ${els.map(e => `${ELEMENTS[e].icon} ${ELEMENTS[e].name}`).join(', ')}`; const s = document.createElement('small'); s.textContent = txt; r.append(b, s); return r; };
+  df.append(row('🛡', 'Защита', I.res, 'удары этих стихий вдвое слабее'), row('🎯', 'Слабость', [I.weak], 'её удары в полтора раза сильнее'));
+  const lead = document.createElement('small'); lead.className = 'sp-how';
+  lead.textContent = `Один сильный зверь на всю неделю, защиты каждую неделю новые. Сила босса подобрана под твоих лучших зверьков в начале недели: верные стихии побеждают его примерно в 6 боях из 10. Проигрыш ничего не отнимает: пробуй сколько хочешь. Награда — один раз в неделю: ${WBOSS_REWARD.xp} опыта, ${WBOSS_REWARD.ess} эссенции, осколок глитча и трофей.`;
+  hero.append(head, df, lead);
+  if (B.trophies.length) { const tr = document.createElement('div'); tr.className = 'wb-troph'; tr.textContent = `🏆 Трофеи: ${B.trophies.length}`; tr.title = B.trophies.map(t => SPECIES_BY_ID[t.sp].name).join(', '); hero.append(tr); }
+  pg.append(hero);
+  if (B.won) { const p = document.createElement('div'); p.className = 'empty-card'; p.innerHTML = '<span class="ec-ico">🏆</span><b>Босс недели побеждён!</b><span>Трофей твой. Новый босс с новыми защитами придёт в понедельник.</span>'; pg.append(p); pg.scrollTop = keepY; return; }
+  teamPanel(pg, { team:wbossTeam, enemy:[boss], rule:null, max:3, allowed:() => true, enemyTitle:'👑 Босс', enemyPill:`💪 ${fmt(fPower(boss))}`,
+    lead:'Твои трое выходят по очереди против одного босса. Бери стихию слабости и сильных против его стихии, а защищённых — не бери.',
+    fightText:'⚔ В бой!', reward:`За победу: ${WBOSS_REWARD.xp} опыта ⭐, ${WBOSS_REWARD.ess} ${ELEMENTS[I.weak].icon} эссенции, осколок глитча 🧩 и трофей.`,
+    rerender:renderWBoss, onFight:() => startModeBattle('wboss', wbossTeam.slice(), [wbossFighter()], { title:`👑 Босс недели: ${I.sp.name}` }) });
+  pg.scrollTop = keepY;
+}
+function wbossDone(win) {
+  const B = ensureWBoss(), I = wbossInfo(B);
+  if (win && !B.won) {
+    B.won = true; B.trophies.push({ w:B.id, sp:I.sp.id });
+    gainXp(WBOSS_REWARD.xp); addEss(I.weak, WBOSS_REWARD.ess); save.shards = (save.shards || 0) + WBOSS_REWARD.shards;
+    persist(); refreshWallet(true); renderOrbs(); sfx('evo');
+    $('battleResTitle').textContent = `🏆 ${I.sp.name} побеждён!`;
+    $('battleResText').textContent = `+${WBOSS_REWARD.xp} опыта ⭐, +${WBOSS_REWARD.ess} ${ELEMENTS[I.weak].icon} эссенции, осколок глитча 🧩 и трофей «${I.sp.name}». Новый босс — в понедельник.`;
+  } else if (win) { sfx('win'); $('battleResTitle').textContent = '🏆 Победа!'; $('battleResText').textContent = 'Награда этой недели уже у тебя.'; }
+  else {
+    sfx('bad'); $('battleResTitle').textContent = '💥 Босс устоял';
+    $('battleResText').textContent = `Ничего не потеряно: попробуй ещё. Подсказка: слабость босса — ${ELEMENTS[I.weak].icon} ${ELEMENTS[I.weak].name}, а ${I.res.map(e => ELEMENTS[e].icon).join(' ')} его почти не ранят.`;
+  }
 }
 
 function frame(now) {
