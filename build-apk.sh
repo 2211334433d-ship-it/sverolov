@@ -124,6 +124,7 @@ EOF
 cat > "$M/AndroidManifest.xml" <<'EOF'
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.VIBRATE" />
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -169,6 +170,14 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient());
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    // «Назад» сначала закрывает открытый раздел или окно игры, а на охоте сворачивает игру
+    @Override
+    public void onBackPressed() {
+        web.evaluateJavascript("(window.sferolovBack && window.sferolovBack()) ? 'closed' : 'none'", value -> {
+            if (value == null || !value.contains("closed")) MainActivity.super.onBackPressed();
+        });
     }
 
     @Override protected void onPause() { web.onPause(); super.onPause(); }
